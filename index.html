@@ -151,22 +151,46 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
+    .auth-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin: 18px 0 22px;
+      background: #0b0b10;
+      padding: 6px;
+      border-radius: 14px;
+    }
+
+    .auth-tab {
+      background: transparent;
+      color: var(--text-muted);
+      padding: 12px;
+      border-radius: 10px;
+      font-weight: 800;
+      font-size: 0.95rem;
+    }
+
+    .auth-tab.active {
+      background: linear-gradient(135deg, var(--red-primary), #be123c);
+      color: #fff;
+    }
+
     .offer-box {
       background: linear-gradient(135deg, rgba(225, 29, 72, 0.2), rgba(245, 158, 11, 0.14));
       border-radius: 18px;
-      padding: 22px;
-      margin: 18px 0 22px;
+      padding: 20px;
+      margin-bottom: 18px;
       text-align: center;
     }
 
     .old-price {
       color: var(--text-muted);
       text-decoration: line-through;
-      font-size: 1rem;
+      font-size: 0.98rem;
     }
 
     .new-price {
-      font-size: 2.2rem;
+      font-size: 2.15rem;
       font-weight: 900;
       color: var(--gold);
       margin: 4px 0;
@@ -176,13 +200,20 @@
       display: inline-block;
       background: var(--red-primary);
       color: #fff;
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.8px;
       padding: 5px 12px;
       border-radius: 999px;
       margin-top: 6px;
+    }
+
+    .form-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 10px;
     }
 
     .form-row {
@@ -193,7 +224,8 @@
     }
 
     input {
-      flex: 1 1 190px;
+      width: 100%;
+      flex: 1 1 200px;
       background: var(--bg-elevated);
       color: var(--text-main);
       border: none;
@@ -229,11 +261,6 @@
       color: var(--text-main);
     }
 
-    button.gold-btn {
-      background: linear-gradient(135deg, #f59e0b, #d97706);
-      color: #111827;
-    }
-
     .pix-box {
       background: var(--bg-elevated);
       border-radius: 18px;
@@ -267,19 +294,18 @@
       margin: 10px 0 12px;
     }
 
-    .adm-login-box {
-      margin-top: 26px;
-      padding-top: 20px;
-      background: rgba(23, 23, 32, 0.65);
-      border-radius: 16px;
-      padding: 18px;
-    }
-
-    .adm-login-title {
-      font-size: 0.88rem;
-      font-weight: 700;
-      color: #fcd34d;
-      margin-bottom: 4px;
+    .plan-banner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 14px 0;
+      padding: 12px 15px;
+      border-radius: 12px;
+      background: rgba(16, 185, 129, 0.14);
+      color: #6ee7b7;
+      font-size: 0.86rem;
     }
 
     .pattern-controls {
@@ -362,23 +388,6 @@
       background: linear-gradient(135deg, rgba(16, 185, 129, 0.25), rgba(245, 158, 11, 0.25));
     }
 
-    .adm-bar {
-      display: none;
-      margin-top: 14px;
-      padding: 10px 14px;
-      border-radius: 12px;
-      background: rgba(245, 158, 11, 0.14);
-      color: #fcd34d;
-      font-size: 0.85rem;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-
-    .adm-bar.visible {
-      display: flex;
-    }
-
     @media (max-width: 540px) {
       .history-bar {
         grid-template-columns: repeat(5, 1fr);
@@ -405,7 +414,7 @@
       </div>
 
       <div id="card-bacbo" class="mode-card" onclick="selectMode('bacbo')">
-        <span id="bacbo-badge" class="status-pill status-locked">🔒 TRANCADO • PIX</span>
+        <span id="bacbo-badge" class="status-pill status-locked">🔒 TRANCADO • VIP</span>
         <h2>2. BAC BO VIP</h2>
         <p>Insira os 10 últimos padrões (Azul, Vermelho e Empate) e veja a projeção da próxima entrada.</p>
       </div>
@@ -421,63 +430,73 @@
       </div>
     </section>
 
-    <!-- PAINEL BAC BO (TRANCADO ATÉ PAGAR PIX OU ACESSO ADM) -->
+    <!-- PAINEL BAC BO (REGISTRE-SE PARA COMPRAR 2 MESES OU LOGIN) -->
     <section id="panel-bacbo" class="panel">
       <div id="bacbo-locked-view">
-        <h2>🔒 Bac Bo VIP — Área Bloqueada</h2>
+        <h2>🔒 Bac Bo VIP — Acesso Exclusivo</h2>
         <p class="meta-info">
-          Desbloqueie o motor de análise dos <strong>10 últimos padrões</strong> do Bac Bo com liberação automática via Pix.
+          Escolha <strong>Registre-se</strong> para criar sua conta e liberar <strong>2 meses de acesso</strong> via Pix, ou faça <strong>Login</strong> se já tiver conta ativa.
         </p>
 
-        <div class="offer-box">
-          <div class="old-price">De R$ 297,90</div>
-          <div class="new-price">Por apenas R$ 39,90</div>
-          <div class="urgency-tag">Últimas oportunidades</div>
+        <div class="auth-tabs">
+          <button id="tab-register" class="auth-tab active" onclick="switchAuthTab('register')">Registre-se (Comprar)</button>
+          <button id="tab-login" class="auth-tab" onclick="switchAuthTab('login')">Login</button>
         </div>
 
-        <label class="meta-info" for="payer-email">Seu e-mail para gerar o Pix Mercado Pago:</label>
-        <div class="form-row">
-          <input id="payer-email" type="email" placeholder="seuemail@exemplo.com" />
-          <button id="btn-generate-pix" onclick="createPixPayment()">Gerar Pix de R$ 39,90</button>
-        </div>
-
-        <div id="pix-box" class="pix-box">
-          <strong>Pix Gerado — Escaneie o QR Code ou copie o código:</strong>
-          <img id="pix-qr" class="qr-img" alt="QR Code Pix" style="display:none;" />
-          <div id="pix-copia-cola" class="pix-code">Aguardando código Pix...</div>
-          <div class="form-row">
-            <button class="secondary" onclick="copyPixCode()">Copiar Pix Copia e Cola</button>
-            <button onclick="checkPixStatus()">Verificar Pagamento</button>
+        <!-- ABA REGISTRE-SE (ONDE O CLIENTE CRIA LOGIN/SENHA E PAGA O PIX PARA TER 2 MESES) -->
+        <div id="view-register">
+          <div class="offer-box">
+            <div class="old-price">De R$ 297,90</div>
+            <div class="new-price">Por apenas R$ 39,90</div>
+            <div class="urgency-tag">Últimas oportunidades • Acesso de 2 meses</div>
           </div>
+
+          <div class="form-stack">
+            <input id="reg-user" type="text" placeholder="Crie seu login (ex: joao77)" autocomplete="username" />
+            <input id="reg-pass" type="password" placeholder="Crie sua senha" autocomplete="new-password" />
+            <input id="reg-email" type="email" placeholder="Seu e-mail para gerar o Pix" autocomplete="email" />
+            <button onclick="registerAndCreatePix()">Registrar e Gerar Pix de R$ 39,90</button>
+          </div>
+
+          <div id="pix-box" class="pix-box">
+            <strong>Pix Gerado — Assim que pagar, sua conta é liberada por 2 meses:</strong>
+            <img id="pix-qr" class="qr-img" alt="QR Code Pix" style="display:none;" />
+            <div id="pix-copia-cola" class="pix-code">Aguardando código Pix...</div>
+            <div class="form-row">
+              <button class="secondary" onclick="copyPixCode()">Copiar Pix Copia e Cola</button>
+              <button onclick="checkPixStatus()">Já paguei • Liberar Acesso</button>
+            </div>
+          </div>
+
+          <div id="pix-status-msg" class="msg-status"></div>
         </div>
 
-        <div id="pix-status-msg" class="msg-status"></div>
-
-        <!-- ACESSO ADM DIRETO NO BALÃO BAC BO -->
-        <div class="adm-login-box">
-          <div class="adm-login-title">👑 Acesso Administrador (Grátis)</div>
-          <p class="meta-info" style="font-size: 0.82rem;">Já é administrador? Entre com seu login e senha para liberar na hora.</p>
-          <div class="form-row">
-            <input id="adm-user" type="text" placeholder="Login ADM" autocomplete="username" />
-            <input id="adm-pass" type="password" placeholder="Senha ADM" autocomplete="current-password" />
-            <button class="gold-btn" onclick="loginAdm()">Entrar ADM</button>
+        <!-- ABA LOGIN (ONDE VOCÊ ENTRA COM SEU LOGIN E O CLIENTE ENTRA APÓS COMPRAR) -->
+        <div id="view-login" style="display:none;">
+          <div class="form-stack">
+            <input id="login-user" type="text" placeholder="Seu login" autocomplete="username" />
+            <input id="login-pass" type="password" placeholder="Sua senha" autocomplete="current-password" />
+            <button onclick="handleUserLogin()">Entrar no Bac Bo VIP</button>
           </div>
-          <div id="adm-login-msg" class="msg-status"></div>
+          <div id="login-status-msg" class="msg-status"></div>
         </div>
       </div>
 
+      <!-- ÁREA LIBERADA DO BAC BO VIP -->
       <div id="bacbo-unlocked-view" style="display:none;">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
           <div>
             <h2>🎯 Bac Bo VIP — Analisador dos 10 Últimos Padrões</h2>
             <p class="meta-info">Adicione os resultados da mesa (mais antigo à esquerda, mais recente à direita).</p>
           </div>
-          <button class="secondary" onclick="clearHistory()">Limpar 10 Jogadas</button>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="secondary" onclick="clearHistory()">Limpar 10 Jogadas</button>
+            <button class="secondary" onclick="logoutAccount()">Sair da Conta</button>
+          </div>
         </div>
 
-        <div id="adm-bar" class="adm-bar">
-          <span>👑 Modo ADM ativo — acesso gratuito liberado neste dispositivo.</span>
-          <button class="secondary" style="padding: 8px 12px; font-size: 0.8rem;" onclick="lockBacBoForPreview()">Sair do ADM (Trancar)</button>
+        <div id="plan-banner" class="plan-banner">
+          <span id="plan-info-text">Plano ativo</span>
         </div>
 
         <div class="pattern-controls">
@@ -501,54 +520,67 @@
 
   <script>
     const BACKEND_URL = "http://localhost:8000";
-    const STORAGE_UNLOCK_KEY = "sevenn_bacbo_vip_unlocked_v1";
-    const STORAGE_ADM_KEY = "sevenn_bacbo_adm_mode_v1";
+    const STORAGE_USERS_KEY = "sevenn_bacbo_users_v2";
+    const STORAGE_SESSION_KEY = "sevenn_bacbo_session_v2";
     const STORAGE_HISTORY_KEY = "sevenn_bacbo_history_v1";
+    const TWO_MONTHS_MS = 60 * 24 * 60 * 60 * 1000; // 2 meses (60 dias)
 
-    const ADM_USER = "admin";
-    const ADM_PASS = "sevenn77";
+    // Conta master permanente
+    const MASTER_USER = "admin";
+    const MASTER_PASS = "sevenn77";
 
+    let pendingRegistration = null;
     let currentPaymentId = null;
     let pollInterval = null;
     let history = JSON.parse(localStorage.getItem(STORAGE_HISTORY_KEY) || "[]");
 
-    function loginAdm() {
-      const user = (document.getElementById("adm-user").value || "").trim().toLowerCase();
-      const pass = (document.getElementById("adm-pass").value || "").trim();
-      const msg = document.getElementById("adm-login-msg");
+    function getUsersDB() {
+      return JSON.parse(localStorage.getItem(STORAGE_USERS_KEY) || "{}");
+    }
 
-      if (user === ADM_USER && pass === ADM_PASS) {
-        msg.textContent = "";
-        localStorage.setItem(STORAGE_UNLOCK_KEY, "true");
-        localStorage.setItem(STORAGE_ADM_KEY, "true");
-        if (pollInterval) {
-          clearInterval(pollInterval);
-          pollInterval = null;
-        }
-        renderBacBoAccessState();
-      } else {
-        msg.textContent = "Login ou senha ADM incorretos.";
+    function saveUsersDB(db) {
+      localStorage.setItem(STORAGE_USERS_KEY, JSON.stringify(db));
+    }
+
+    function getActiveSession() {
+      const session = JSON.parse(localStorage.getItem(STORAGE_SESSION_KEY) || "null");
+      if (!session) return null;
+
+      if (session.username === MASTER_USER) {
+        return session;
       }
+
+      if (session.expiresAt && Date.now() > session.expiresAt) {
+        localStorage.removeItem(STORAGE_SESSION_KEY);
+        return null;
+      }
+      return session;
     }
 
-    function lockBacBoForPreview() {
-      localStorage.removeItem(STORAGE_UNLOCK_KEY);
-      localStorage.removeItem(STORAGE_ADM_KEY);
-      document.getElementById("adm-user").value = "";
-      document.getElementById("adm-pass").value = "";
-      renderBacBoAccessState();
+    function switchAuthTab(tab) {
+      const isRegister = tab === "register";
+      document.getElementById("tab-register").classList.toggle("active", isRegister);
+      document.getElementById("tab-login").classList.toggle("active", !isRegister);
+      document.getElementById("view-register").style.display = isRegister ? "block" : "none";
+      document.getElementById("view-login").style.display = isRegister ? "none" : "block";
     }
 
-    function isBacBoUnlocked() {
-      return localStorage.getItem(STORAGE_UNLOCK_KEY) === "true";
-    }
+    function activatePaidUserAccount(username, password, email) {
+      const db = getUsersDB();
+      const expiresAt = Date.now() + TWO_MONTHS_MS;
+      db[username] = {
+        username,
+        password,
+        email,
+        expiresAt
+      };
+      saveUsersDB(db);
 
-    function isAdmMode() {
-      return localStorage.getItem(STORAGE_ADM_KEY) === "true";
-    }
+      localStorage.setItem(STORAGE_SESSION_KEY, JSON.stringify({
+        username,
+        expiresAt
+      }));
 
-    function unlockBacBo() {
-      localStorage.setItem(STORAGE_UNLOCK_KEY, "true");
       if (pollInterval) {
         clearInterval(pollInterval);
         pollInterval = null;
@@ -556,27 +588,80 @@
       renderBacBoAccessState();
     }
 
+    function handleUserLogin() {
+      const username = (document.getElementById("login-user").value || "").trim().toLowerCase();
+      const password = (document.getElementById("login-pass").value || "").trim();
+      const msg = document.getElementById("login-status-msg");
+
+      if (!username || !password) {
+        msg.textContent = "Preencha seu login e senha.";
+        return;
+      }
+
+      if (username === MASTER_USER && password === MASTER_PASS) {
+        msg.textContent = "";
+        localStorage.setItem(STORAGE_SESSION_KEY, JSON.stringify({
+          username: MASTER_USER,
+          expiresAt: null
+        }));
+        renderBacBoAccessState();
+        return;
+      }
+
+      const db = getUsersDB();
+      const userRecord = db[username];
+
+      if (!userRecord || userRecord.password !== password) {
+        msg.textContent = "Login ou senha inválidos. Se ainda não comprou, acesse Registre-se.";
+        return;
+      }
+
+      if (Date.now() > userRecord.expiresAt) {
+        msg.textContent = "Seu plano de 2 meses expirou. Renove na aba Registre-se para liberar novamente.";
+        return;
+      }
+
+      msg.textContent = "";
+      localStorage.setItem(STORAGE_SESSION_KEY, JSON.stringify({
+        username: userRecord.username,
+        expiresAt: userRecord.expiresAt
+      }));
+      renderBacBoAccessState();
+    }
+
+    function logoutAccount() {
+      localStorage.removeItem(STORAGE_SESSION_KEY);
+      document.getElementById("login-user").value = "";
+      document.getElementById("login-pass").value = "";
+      renderBacBoAccessState();
+    }
+
     function renderBacBoAccessState() {
-      const unlocked = isBacBoUnlocked();
-      const adm = isAdmMode();
+      const session = getActiveSession();
       const badge = document.getElementById("bacbo-badge");
       const lockedView = document.getElementById("bacbo-locked-view");
       const unlockedView = document.getElementById("bacbo-unlocked-view");
-      const admBar = document.getElementById("adm-bar");
+      const planText = document.getElementById("plan-info-text");
 
-      if (unlocked) {
+      if (session) {
         badge.className = "status-pill status-free";
-        badge.textContent = adm ? "👑 ADM LIBERADO" : "✓ VIP LIBERADO";
+        badge.textContent = "✓ VIP LIBERADO";
         lockedView.style.display = "none";
         unlockedView.style.display = "block";
-        admBar.classList.toggle("visible", adm);
+
+        if (session.username === MASTER_USER) {
+          planText.textContent = `Conta: ${session.username} • Acesso ilimitado ativo`;
+        } else {
+          const validUntil = new Date(session.expiresAt).toLocaleDateString("pt-BR");
+          planText.textContent = `Conta: ${session.username} • Acesso VIP de 2 meses válido até ${validUntil}`;
+        }
+
         renderHistoryAndSignal();
       } else {
         badge.className = "status-pill status-locked";
-        badge.textContent = "🔒 TRANCADO • PIX";
+        badge.textContent = "🔒 TRANCADO • VIP";
         lockedView.style.display = "block";
         unlockedView.style.display = "none";
-        admBar.classList.remove("visible");
       }
     }
 
@@ -606,12 +691,31 @@
       }
     }
 
-    async function createPixPayment() {
-      const emailInput = document.getElementById("payer-email");
+    async function registerAndCreatePix() {
+      const username = (document.getElementById("reg-user").value || "").trim().toLowerCase();
+      const password = (document.getElementById("reg-pass").value || "").trim();
+      const email = (document.getElementById("reg-email").value || "").trim();
       const statusMsg = document.getElementById("pix-status-msg");
-      const email = (emailInput.value || "").trim() || "cliente@metodosevenn.com";
 
-      statusMsg.textContent = "Gerando cobrança Pix de R$ 39,90...";
+      if (!username || username.length < 3) {
+        statusMsg.textContent = "Escolha um login com pelo menos 3 caracteres.";
+        return;
+      }
+      if (username === MASTER_USER) {
+        statusMsg.textContent = "Esse login já está reservado. Escolha outro nome de usuário.";
+        return;
+      }
+      if (!password || password.length < 4) {
+        statusMsg.textContent = "Crie uma senha com pelo menos 4 caracteres.";
+        return;
+      }
+      if (!email || !email.includes("@")) {
+        statusMsg.textContent = "Digite um e-mail válido para gerar o Pix.";
+        return;
+      }
+
+      pendingRegistration = { username, password, email };
+      statusMsg.textContent = "Gerando cobrança Pix de R$ 39,90 (acesso de 2 meses)...";
 
       try {
         const res = await fetch(`${BACKEND_URL}/criar-pix`, {
@@ -636,7 +740,7 @@
           qrImg.style.display = "none";
         }
 
-        statusMsg.textContent = `Pix criado (ID: ${currentPaymentId}). Aguardando confirmação de pagamento...`;
+        statusMsg.textContent = `Pix criado (ID: ${currentPaymentId}). Assim que o pagamento aprovar, seu acesso de 2 meses libera automaticamente.`;
 
         if (pollInterval) clearInterval(pollInterval);
         pollInterval = setInterval(() => checkPixStatus(true), 4000);
@@ -646,17 +750,21 @@
     }
 
     async function checkPixStatus(silent = false) {
-      if (!currentPaymentId) return;
+      if (!currentPaymentId || !pendingRegistration) return;
       const statusMsg = document.getElementById("pix-status-msg");
 
       try {
         const res = await fetch(`${BACKEND_URL}/status-pix/${currentPaymentId}`);
         const data = await res.json();
         if (data.aprovado) {
-          statusMsg.textContent = "Pagamento aprovado! Liberando Bac Bo VIP...";
-          unlockBacBo();
+          statusMsg.textContent = "Pagamento aprovado! Liberando seus 2 meses de acesso VIP...";
+          activatePaidUserAccount(
+            pendingRegistration.username,
+            pendingRegistration.password,
+            pendingRegistration.email
+          );
         } else if (!silent) {
-          statusMsg.textContent = `Status atual: ${data.status || "pendente"}. Assim que aprovar, o acesso libera.`;
+          statusMsg.textContent = `Status atual: ${data.status || "pendente"}. Assim que o Pix confirmar, o acesso libera.`;
         }
       } catch (err) {
         if (!silent) {
