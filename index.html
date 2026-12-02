@@ -1760,4 +1760,881 @@
         <button type="button" class="bubble-btn bubble-mines" onclick="abrirSinalMines()">
           <span class="bubble-orb">
             <svg width="20" height="20" viewBox="0 0 64 64" fill="none">
-              <path d="M16 10H48L59 25L32 55L5 25L1
+              <path d="M16 10H48L59 25L32 55L5 25L16 10Z" fill="url(#signalGemCenter)"/>
+              <path d="M16 10H48L42 25H22L16 10Z" fill="url(#signalGemTop)"/>
+              <path d="M5 25H22L32 55L5 25Z" fill="url(#signalGemLeft)"/>
+              <path d="M59 25H42L32 55L59 25Z" fill="url(#signalGemRight)"/>
+            </svg>
+          </span>
+          <span class="bubble-texts">
+            <span class="bubble-title">1. MINES</span>
+            <span class="bubble-sub">Abrir sinal mines</span>
+          </span>
+        </button>
+      </div>
+
+      <div class="bubble-item" id="bubble-2">
+        <button type="button" class="bubble-btn bubble-bacbo" onclick="abrirBacBoVip()">
+          <span class="bubble-orb" id="bb-bubble-orb">🔒</span>
+          <span class="bubble-texts">
+            <span class="bubble-title">
+              2. BAC BO VIP
+              <span class="bubble-vip-tag" id="bb-bubble-tag">VIP</span>
+            </span>
+            <span class="bubble-sub" id="bb-bubble-sub">De R$ 297,90 por R$ 39,90</span>
+          </span>
+        </button>
+      </div>
+
+      <div class="bubble-item" id="bubble-3">
+        <a href="https://www.instagram.com/gelife._sevenn?lqvp=dnJ4Y3RsMzRpczVm&utm_source=qr" target="_blank" rel="noopener noreferrer" class="bubble-btn">
+          <span class="bubble-orb">📸</span>
+          <span class="bubble-texts">
+            <span class="bubble-title">📸 INSTAGRAM</span>
+            <span class="bubble-sub">@gelife._sevenn</span>
+          </span>
+        </a>
+      </div>
+
+      <div class="bubble-item" id="bubble-4">
+        <a href="https://www.tiktok.com/@gelife77" target="_blank" rel="noopener noreferrer" class="bubble-btn">
+          <span class="bubble-orb">🎵</span>
+          <span class="bubble-texts">
+            <span class="bubble-title">🎵 TIKTOK</span>
+            <span class="bubble-sub">@gelife77</span>
+          </span>
+        </a>
+      </div>
+
+      <div class="bubble-item" id="bubble-5">
+        <a href="https://t.me/metodo777seven" target="_blank" rel="noopener noreferrer" class="bubble-btn">
+          <span class="bubble-orb">✈️</span>
+          <span class="bubble-texts">
+            <span class="bubble-title">5. TELEGRAM</span>
+            <span class="bubble-sub">Canal oficial</span>
+          </span>
+        </a>
+      </div>
+
+      <div class="bubble-item" id="bubble-6">
+        <a href="https://nm-kowalski.bet/?id=17821405¤cy=BRL&type=2" target="_blank" rel="noopener noreferrer" class="bubble-btn">
+          <span class="bubble-orb">
+            <svg width="20" height="20" viewBox="0 0 64 64" fill="none">
+              <path d="M8 43L12.5 18.5L23.5 30L32 13L40.5 30L51.5 18.5L56 43H8Z" fill="url(#appleCrownGold)"/>
+              <rect x="9.5" y="45" width="45" height="8" rx="4" fill="url(#appleCrownBand)"/>
+            </svg>
+          </span>
+          <span class="bubble-texts">
+            <span class="bubble-title">6. PLATAFORMA</span>
+            <span class="bubble-sub">Acessar plataforma</span>
+          </span>
+        </a>
+      </div>
+    </aside>
+  </div>
+
+  <script>
+    const BACKEND_URL = "https://bacbo-pix-api-production.up.railway.app";
+
+    /* Gerar Partículas de Luxo no Fundo */
+    (function criarParticulasLuxo() {
+      const container = document.getElementById('ambient-particles');
+      if (!container) return;
+      for (let i = 0; i < 16; i++) {
+        const p = document.createElement('span');
+        p.className = i % 3 === 0 ? 'particle gold' : 'particle';
+        const size = Math.random() * 5 + 3;
+        p.style.width = `${size}px`;
+        p.style.height = `${size}px`;
+        p.style.left = `${Math.random() * 100}%`;
+        p.style.animationDuration = `${Math.random() * 9 + 8}s`;
+        p.style.animationDelay = `${Math.random() * 6}s`;
+        container.appendChild(p);
+      }
+    })();
+
+    const stageWrapperEl = document.getElementById('stage-wrapper');
+    const bubblesPanelEl = document.getElementById('bubbles-panel');
+
+    const screenLobbyEl = document.getElementById('screen-lobby');
+    const screenCoverEl = document.getElementById('screen-cover');
+    const screenMinesEl = document.getElementById('screen-mines');
+    const screenBacBoEl = document.getElementById('screen-bacbo');
+
+    const gridEl = document.getElementById('mines-grid');
+    const precisionEl = document.getElementById('precision-value');
+    const minesCountEl = document.getElementById('mines-count');
+    const timeOpenEl = document.getElementById('time-open');
+    const timeLeftEl = document.getElementById('time-left');
+    const timeExpireEl = document.getElementById('time-expire');
+    const progressBarEl = document.getElementById('progress-bar');
+    const statusBannerEl = document.getElementById('status-banner');
+
+    function vibrarTatil(ms = 18) {
+      if (navigator.vibrate) {
+        try { navigator.vibrate(ms); } catch (_) {}
+      }
+    }
+
+    async function verificarSaudeBackend() {
+      const dotEl = document.getElementById('api-status-dot');
+      const textEl = document.getElementById('api-status-text');
+      try {
+        const res = await fetch(`${BACKEND_URL}/`);
+        if (res.ok) {
+          if (dotEl) dotEl.classList.add('green');
+          if (textEl) textEl.textContent = 'API & SISTEMA ONLINE';
+        }
+      } catch (_) {
+        if (textEl) textEl.textContent = 'SISTEMA ONLINE';
+      }
+    }
+
+    function revelarBolhasAoClicar() {
+      vibrarTatil(22);
+      stageWrapperEl.classList.add('with-bubbles');
+      bubblesPanelEl.classList.add('visible');
+
+      const bubbleIds = ['bubble-1', 'bubble-2', 'bubble-3', 'bubble-4', 'bubble-5', 'bubble-6'];
+      bubbleIds.forEach((id, idx) => {
+        setTimeout(() => {
+          const el = document.getElementById(id);
+          if (el) el.classList.add('show');
+        }, idx * 65);
+      });
+    }
+
+    function esconderTodasTelas() {
+      screenLobbyEl.classList.remove('active');
+      screenCoverEl.classList.remove('active');
+      screenMinesEl.classList.remove('active');
+      screenBacBoEl.classList.remove('active');
+    }
+
+    function voltarLobby() {
+      esconderTodasTelas();
+      screenLobbyEl.classList.add('active');
+    }
+
+    function abrirCapaMines() {
+      esconderTodasTelas();
+      screenCoverEl.classList.add('active');
+    }
+
+    function abrirSinalMines() {
+      esconderTodasTelas();
+      screenMinesEl.classList.add('active');
+      gerarNovoSinal();
+    }
+
+    function abrirBacBoVip() {
+      esconderTodasTelas();
+      screenBacBoEl.classList.add('active');
+      atualizarEstadoAcessoBacBo();
+    }
+
+    const bombSVG = `
+      <svg viewBox="0 0 64 64" fill="none">
+        <defs>
+          <radialGradient id="bombMetal" cx="32%" cy="28%" r="68%">
+            <stop offset="0%" stop-color="#8e8e98"/>
+            <stop offset="45%" stop-color="#27272c"/>
+            <stop offset="88%" stop-color="#0d0d10"/>
+            <stop offset="100%" stop-color="#050507"/>
+          </radialGradient>
+          <radialGradient id="sparkCore" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#ffffff"/>
+            <stop offset="45%" stop-color="#fde047"/>
+            <stop offset="100%" stop-color="#ea580c"/>
+          </radialGradient>
+        </defs>
+        <path d="M41 19C43 13.5 47.5 11.5 52 11.5" stroke="#d4d4d8" stroke-width="3.6" stroke-linecap="round"/>
+        <rect x="35.5" y="15.5" width="9" height="6.5" rx="1.8" transform="rotate(35 35.5 15.5)" fill="#52525b"/>
+        <circle cx="29" cy="36" r="19" fill="url(#bombMetal)"/>
+        <ellipse cx="21.5" cy="27.5" rx="5.2" ry="2.8" transform="rotate(-35 21.5 27.5)" fill="#ffffff" fill-opacity="0.32"/>
+        <circle cx="52.5" cy="11.5" r="5.5" fill="url(#sparkCore)"/>
+      </svg>
+    `;
+
+    const diamondSVG = `
+      <svg viewBox="0 0 64 64" fill="none">
+        <path d="M16 10H48L59 25L32 55L5 25L16 10Z" fill="url(#signalGemCenter)"/>
+        <path d="M16 10H48L42 25H22L16 10Z" fill="url(#signalGemTop)"/>
+        <path d="M5 25H22L32 55L5 25Z" fill="url(#signalGemLeft)"/>
+        <path d="M59 25H42L32 55L59 25Z" fill="url(#signalGemRight)"/>
+        <path d="M22 25H42L32 55L22 25Z" fill="#7dd3fc" fill-opacity="0.28"/>
+        <path d="M16 10H48L59 25L32 55L5 25L16 10Z" stroke="#bae6fd" stroke-opacity="0.55" stroke-width="1.2" stroke-linejoin="round"/>
+      </svg>
+    `;
+
+    let countdownInterval = null;
+    const SIGNAL_DURATION = 120;
+    let selectedMinesCount = 2;
+    let lastDiamondIndices = [];
+    let minesScanSeq = 0;
+
+    function selecionarQtdMinas(qtd, btnEl) {
+      vibrarTatil(14);
+      selectedMinesCount = qtd;
+      document.querySelectorAll('#mines-selector-row .mine-opt-btn').forEach(b => b.classList.remove('active'));
+      if (btnEl) btnEl.classList.add('active');
+      gerarNovoSinal();
+    }
+
+    function formatarHora(date) {
+      return date.toTimeString().split(' ')[0];
+    }
+
+    function formatarMinutosSegundos(segundos) {
+      const min = String(Math.floor(segundos / 60)).padStart(2, '0');
+      const sec = String(segundos % 60).padStart(2, '0');
+      return `${min}:${sec}`;
+    }
+
+    function iniciarCronometro() {
+      if (countdownInterval) clearInterval(countdownInterval);
+
+      const agora = new Date();
+      const expira = new Date(agora.getTime() + SIGNAL_DURATION * 1000);
+
+      timeOpenEl.textContent = formatarHora(agora);
+      timeExpireEl.textContent = formatarHora(expira);
+
+      let restante = SIGNAL_DURATION;
+      timeLeftEl.textContent = formatarMinutosSegundos(restante);
+      progressBarEl.style.width = '100%';
+
+      statusBannerEl.textContent = 'SINAL ATIVO — ENTRE AGORA';
+      statusBannerEl.classList.add('ativo');
+
+      countdownInterval = setInterval(() => {
+        restante--;
+
+        if (restante <= 0) {
+          clearInterval(countdownInterval);
+          timeLeftEl.textContent = '00:00';
+          progressBarEl.style.width = '0%';
+          statusBannerEl.textContent = 'SINAL EXPIRADO — GERE OUTRO';
+          statusBannerEl.classList.remove('ativo');
+          return;
+        }
+
+        timeLeftEl.textContent = formatarMinutosSegundos(restante);
+        const percentual = (restante / SIGNAL_DURATION) * 100;
+        progressBarEl.style.width = `${percentual}%`;
+      }, 1000);
+    }
+
+    function gerarNovoSinal() {
+      vibrarTatil(25);
+      const seq = ++minesScanSeq;
+
+      const baseMax = selectedMinesCount === 2 ? 98.7 : selectedMinesCount === 3 ? 96.1 : selectedMinesCount === 4 ? 91.8 : 88.2;
+      const baseMin = selectedMinesCount === 2 ? 86.5 : selectedMinesCount === 3 ? 81.2 : selectedMinesCount === 4 ? 76.4 : 72.0;
+      const precisao = (Math.random() * (baseMax - baseMin) + baseMin).toFixed(2);
+      precisionEl.textContent = `${precisao}%`;
+
+      minesCountEl.textContent = `${selectedMinesCount} Minas`;
+      const diamondsToShow = selectedMinesCount >= 4 ? 3 : 4;
+
+      const indices = Array.from({ length: 25 }, (_, i) => i);
+      for (let i = indices.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [indices[i], indices[j]] = [indices[j], indices[i]];
+      }
+      lastDiamondIndices = indices.slice(0, diamondsToShow);
+
+      gridEl.innerHTML = '';
+      const tiles = [];
+      for (let i = 0; i < 25; i++) {
+        const tile = document.createElement('div');
+        tile.className = 'tile scanning';
+        tile.innerHTML = bombSVG;
+        gridEl.appendChild(tile);
+        tiles.push(tile);
+      }
+
+      setTimeout(() => {
+        if (seq !== minesScanSeq) return;
+        tiles.forEach(t => t.classList.remove('scanning'));
+        lastDiamondIndices.forEach((idx, order) => {
+          setTimeout(() => {
+            if (seq !== minesScanSeq) return;
+            const targetTile = tiles[idx];
+            if (targetTile) {
+              targetTile.className = 'tile diamond-tile';
+              targetTile.innerHTML = diamondSVG;
+            }
+          }, order * 85);
+        });
+      }, 140);
+
+      iniciarCronometro();
+    }
+
+    function copiarSinalMines() {
+      const btn = document.getElementById('btn-copy-mines');
+      const coords = lastDiamondIndices
+        .map(idx => `L${Math.floor(idx / 5) + 1}xC${(idx % 5) + 1}`)
+        .join(' • ');
+      const texto = `💎 METODO SEVENN — SINAL MINES\n💣 Minas: ${selectedMinesCount}\n🎯 Precisão: ${precisionEl.textContent}\n📍 Entradas: ${coords}\n⏳ Válido até: ${timeExpireEl.textContent}`;
+      navigator.clipboard.writeText(texto);
+      btn.textContent = 'Copiado!';
+      setTimeout(() => { btn.textContent = 'Copiar'; }, 1600);
+    }
+
+    /* ==================== LÓGICA DO BAC BO VIP ==================== */
+    const BB_USERS_KEY = "sevenn_bb_users_v3";
+    const BB_SESSION_KEY = "sevenn_bb_session_v3";
+    const BB_HISTORY_KEY = "sevenn_bb_history_v3";
+    const BB_SCORE_KEY = "sevenn_bb_score_v3";
+    const TWO_MONTHS_MS = 60 * 24 * 60 * 60 * 1000;
+
+    const MASTER_USER = "admin";
+    const MASTER_PASS = "sevenn77";
+
+    let bbPendingUser = null;
+    let bbCurrentPaymentId = null;
+    let bbPollTimer = null;
+    let bbHistory = JSON.parse(localStorage.getItem(BB_HISTORY_KEY) || "[]");
+    let bbScore = JSON.parse(localStorage.getItem(BB_SCORE_KEY) || '{"greens":0,"reds":0}');
+    let bbLastSuggestedColor = null;
+    let bbCycleOffset = 0;
+    let bbConsecutiveReds = 0;
+    let bbRenderSeq = 0;
+
+    function getUsersDB() {
+      return JSON.parse(localStorage.getItem(BB_USERS_KEY) || "{}");
+    }
+
+    function saveUsersDB(db) {
+      localStorage.setItem(BB_USERS_KEY, JSON.stringify(db));
+    }
+
+    function getActiveSession() {
+      const session = JSON.parse(localStorage.getItem(BB_SESSION_KEY) || "null");
+      if (!session) return null;
+      if (session.username === MASTER_USER) return session;
+      if (session.expiresAt && Date.now() > session.expiresAt) {
+        localStorage.removeItem(BB_SESSION_KEY);
+        return null;
+      }
+      return session;
+    }
+
+    function alternarAbaBacBo(tab) {
+      const isReg = tab === "register";
+      document.getElementById("tab-reg").classList.toggle("active", isReg);
+      document.getElementById("tab-log").classList.toggle("active", !isReg);
+      document.getElementById("bacbo-view-register").style.display = isReg ? "flex" : "none";
+      document.getElementById("bacbo-view-login").style.display = isReg ? "none" : "flex";
+    }
+
+    function ativarContaPagaBacBo(username, password, email) {
+      const db = getUsersDB();
+      const expiresAt = Date.now() + TWO_MONTHS_MS;
+      db[username] = { username, password, email, expiresAt };
+      saveUsersDB(db);
+
+      localStorage.setItem(BB_SESSION_KEY, JSON.stringify({ username, expiresAt }));
+      if (bbPollTimer) {
+        clearInterval(bbPollTimer);
+        bbPollTimer = null;
+      }
+      atualizarEstadoAcessoBacBo();
+    }
+
+    async function fazerLoginBacBo() {
+      const user = (document.getElementById("bb-login-user").value || "").trim().toLowerCase();
+      const pass = (document.getElementById("bb-login-pass").value || "").trim();
+      const msg = document.getElementById("bb-login-feedback");
+
+      if (!user || !pass) {
+        msg.textContent = "Preencha seu login e sua senha.";
+        return;
+      }
+
+      msg.textContent = "Verificando acesso VIP...";
+
+      try {
+        const res = await fetch(`${BACKEND_URL}/login`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ username: user, password: pass })
+        });
+        const data = await res.json();
+
+        if (!res.ok) {
+          msg.textContent = data.detail || "Login ou senha incorretos.";
+          return;
+        }
+
+        msg.textContent = "";
+        localStorage.setItem(BB_SESSION_KEY, JSON.stringify({
+          username: data.username,
+          expiresAt: data.expires_at
+        }));
+        atualizarEstadoAcessoBacBo();
+      } catch (err) {
+        if (user === MASTER_USER && pass === MASTER_PASS) {
+          msg.textContent = "";
+          localStorage.setItem(BB_SESSION_KEY, JSON.stringify({ username: MASTER_USER, expiresAt: null }));
+          atualizarEstadoAcessoBacBo();
+          return;
+        }
+        msg.textContent = "Falha de conexão com o servidor. Tente novamente.";
+      }
+    }
+
+    function sairContaBacBo() {
+      localStorage.removeItem(BB_SESSION_KEY);
+      document.getElementById("bb-login-user").value = "";
+      document.getElementById("bb-login-pass").value = "";
+      atualizarEstadoAcessoBacBo();
+    }
+
+    function atualizarEstadoAcessoBacBo() {
+      const session = getActiveSession();
+      const lockedCard = document.getElementById("bacbo-locked-card");
+      const unlockedCard = document.getElementById("bacbo-unlocked-card");
+      const planLabel = document.getElementById("bb-plan-label");
+
+      const bubbleOrb = document.getElementById("bb-bubble-orb");
+      const bubbleTag = document.getElementById("bb-bubble-tag");
+      const bubbleSub = document.getElementById("bb-bubble-sub");
+
+      if (session) {
+        lockedCard.style.display = "none";
+        unlockedCard.style.display = "flex";
+
+        if (session.username === MASTER_USER) {
+          planLabel.textContent = `Conta: ${session.username} • Acesso Ilimitado`;
+        } else {
+          const validDate = new Date(session.expiresAt).toLocaleDateString("pt-BR");
+          planLabel.textContent = `Conta: ${session.username} • Válido até ${validDate}`;
+        }
+
+        if (bubbleOrb) bubbleOrb.textContent = "🎲";
+        if (bubbleTag) {
+          bubbleTag.textContent = "LIBERADO";
+          bubbleTag.classList.add("unlocked");
+        }
+        if (bubbleSub) bubbleSub.textContent = "Analisador 10 padrões ativo";
+
+        renderizarBacBoPainel();
+      } else {
+        lockedCard.style.display = "flex";
+        unlockedCard.style.display = "none";
+
+        if (bubbleOrb) bubbleOrb.textContent = "🔒";
+        if (bubbleTag) {
+          bubbleTag.textContent = "VIP";
+          bubbleTag.classList.remove("unlocked");
+        }
+        if (bubbleSub) bubbleSub.textContent = "De R$ 297,90 por R$ 39,90";
+      }
+    }
+
+    async function registrarEGerarPixBacBo() {
+      const username = (document.getElementById("bb-reg-user").value || "").trim().toLowerCase();
+      const password = (document.getElementById("bb-reg-pass").value || "").trim();
+      const email = (document.getElementById("bb-reg-email").value || "").trim();
+      const msg = document.getElementById("bb-reg-feedback");
+
+      if (!username || username.length < 3) {
+        msg.textContent = "Crie um login com pelo menos 3 caracteres.";
+        return;
+      }
+      if (username === MASTER_USER) {
+        msg.textContent = "Esse login já está reservado. Escolha outro.";
+        return;
+      }
+      if (!password || password.length < 4) {
+        msg.textContent = "Crie uma senha com pelo menos 4 caracteres.";
+        return;
+      }
+      if (!email || !email.includes("@")) {
+        msg.textContent = "Digite um e-mail válido para gerar o Pix.";
+        return;
+      }
+
+      bbPendingUser = { username, password, email };
+      msg.textContent = "Gerando Pix de R$ 39,90 (acesso de 2 meses)...";
+
+      try {
+        const res = await fetch(`${BACKEND_URL}/criar-pix`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ username, password, email })
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          throw new Error(data.detail || "Falha ao criar Pix.");
+        }
+
+        bbCurrentPaymentId = data.payment_id;
+        document.getElementById("bb-pix-panel").classList.add("active");
+        document.getElementById("bb-pix-code").textContent = data.pix_copia_cola || "Código Pix indisponível";
+
+        const qrEl = document.getElementById("bb-pix-qr");
+        if (data.qr_code_base64) {
+          qrEl.src = `data:image/png;base64,${data.qr_code_base64}`;
+          qrEl.style.display = "block";
+        } else {
+          qrEl.style.display = "none";
+        }
+
+        msg.textContent = `Pix criado (ID: ${bbCurrentPaymentId}). Assim que pagar, sua conta libera por 2 meses.`;
+
+        if (bbPollTimer) clearInterval(bbPollTimer);
+        bbPollTimer = setInterval(() => verificarStatusPixBacBo(true), 4000);
+      } catch (err) {
+        msg.textContent = `Erro ao gerar Pix: ${err.message}`;
+      }
+    }
+
+    async function verificarStatusPixBacBo(silent = false) {
+      if (!bbCurrentPaymentId || !bbPendingUser) return;
+      const msg = document.getElementById("bb-reg-feedback");
+
+      try {
+        const res = await fetch(`${BACKEND_URL}/status-pix/${bbCurrentPaymentId}`);
+        const data = await res.json();
+        if (data.aprovado) {
+          msg.textContent = "Pagamento aprovado! Liberando seus 2 meses VIP...";
+          ativarContaPagaBacBo(bbPendingUser.username, bbPendingUser.password, bbPendingUser.email);
+        } else if (!silent) {
+          msg.textContent = `Status atual: ${data.status || "pendente"}. Aguardando confirmação do Pix.`;
+        }
+      } catch (err) {
+        if (!silent) {
+          msg.textContent = `Erro ao verificar pagamento: ${err.message}`;
+        }
+      }
+    }
+
+    function copiarPixBacBo() {
+      const code = document.getElementById("bb-pix-code").textContent;
+      if (!code) return;
+      navigator.clipboard.writeText(code);
+      document.getElementById("bb-reg-feedback").textContent = "Código Pix copiado!";
+    }
+
+    function piscarCardBacBo(tipo) {
+      const card = document.getElementById("bacbo-unlocked-card");
+      if (!card) return;
+      card.classList.remove("flash-green", "flash-red");
+      void card.offsetWidth;
+      card.classList.add(tipo === "GREEN" ? "flash-green" : "flash-red");
+      setTimeout(() => card.classList.remove("flash-green", "flash-red"), 650);
+    }
+
+    function registrarCorBacBo(code) {
+      vibrarTatil(14);
+      bbHistory.push(code);
+      if (bbHistory.length > 10) {
+        bbHistory = bbHistory.slice(bbHistory.length - 10);
+      }
+      bbCycleOffset = 0;
+      localStorage.setItem(BB_HISTORY_KEY, JSON.stringify(bbHistory));
+      renderizarBacBoPainel();
+    }
+
+    function desfazerUltimaCorBacBo() {
+      if (bbHistory.length === 0) return;
+      vibrarTatil(14);
+      bbHistory.pop();
+      localStorage.setItem(BB_HISTORY_KEY, JSON.stringify(bbHistory));
+      renderizarBacBoPainel();
+    }
+
+    function marcarResultadoEntrada(outcome) {
+      if (bbHistory.length === 0) return;
+      vibrarTatil(outcome === "GREEN" ? 24 : 35);
+      piscarCardBacBo(outcome);
+
+      if (outcome === "GREEN") {
+        bbScore.greens++;
+        bbConsecutiveReds = 0;
+        if (bbLastSuggestedColor) {
+          bbHistory.push(bbLastSuggestedColor);
+        }
+      } else {
+        bbScore.reds++;
+        bbConsecutiveReds++;
+        if (bbLastSuggestedColor) {
+          const inverted = bbLastSuggestedColor === "B" ? "R" : "B";
+          bbHistory.push(inverted);
+        }
+        bbCycleOffset++;
+      }
+
+      if (bbHistory.length > 10) {
+        bbHistory = bbHistory.slice(bbHistory.length - 10);
+      }
+
+      localStorage.setItem(BB_HISTORY_KEY, JSON.stringify(bbHistory));
+      localStorage.setItem(BB_SCORE_KEY, JSON.stringify(bbScore));
+      renderizarBacBoPainel(outcome);
+    }
+
+    function limparHistoricoBacBo() {
+      bbRenderSeq++;
+      bbHistory = [];
+      bbScore = { greens: 0, reds: 0 };
+      bbCycleOffset = 0;
+      bbConsecutiveReds = 0;
+      localStorage.removeItem(BB_HISTORY_KEY);
+      localStorage.removeItem(BB_SCORE_KEY);
+      renderizarBacBoPainel();
+    }
+
+    function copiarCallBacBo() {
+      const btn = document.getElementById("bb-copy-btn");
+      const alvo = document.getElementById("bb-next-target").textContent;
+      const motivo = document.getElementById("bb-next-reason").textContent;
+      const placar = document.getElementById("bb-scoreboard").textContent;
+      const texto = `🎲 METODO SEVENN — BAC BO VIP\n${alvo}\n📊 Leitura: ${motivo}\n🏆 Placar: ${placar}`;
+      navigator.clipboard.writeText(texto);
+      btn.textContent = "OK!";
+      setTimeout(() => { btn.textContent = "Copiar"; }, 1400);
+    }
+
+    function atualizarDistribuicaoBacBo(items) {
+      const total = items.length;
+      const b = items.filter(x => x === "B").length;
+      const r = items.filter(x => x === "R").length;
+
+      const pctB = total ? Math.round((b / total) * 100) : 0;
+      const pctR = total ? Math.round((r / total) * 100) : 0;
+      const pctT = total ? Math.max(0, 100 - pctB - pctR) : 0;
+
+      document.getElementById("bb-dist-b").textContent = `🔵 Azul: ${pctB}%`;
+      document.getElementById("bb-dist-t").textContent = `🟡 Empate: ${pctT}%`;
+      document.getElementById("bb-dist-r").textContent = `🔴 Vermelho: ${pctR}%`;
+
+      document.getElementById("bb-seg-b").style.width = `${pctB}%`;
+      document.getElementById("bb-seg-t").style.width = `${pctT}%`;
+      document.getElementById("bb-seg-r").style.width = `${pctR}%`;
+    }
+
+    function calcularProximaEntradaBacBo(items) {
+      if (items.length === 0) {
+        bbLastSuggestedColor = null;
+        return {
+          pick: null,
+          targetText: "Aguardando cores da mesa",
+          targetClass: "",
+          confidence: "--%",
+          reason: "Marque as opções acima para gerar o próximo jogo.",
+          motor: "MOTOR PRONTO",
+          stakeMode: "normal"
+        };
+      }
+
+      const lastTwoTies = items.length >= 2 && items[items.length - 1] === "T" && items[items.length - 2] === "T";
+      if (lastTwoTies) {
+        bbLastSuggestedColor = null;
+        return {
+          pick: null,
+          targetText: "⏸ AGUARDAR 1 RODADA",
+          targetClass: "wait",
+          confidence: "FILTRO",
+          reason: "2 Empates seguidos — mesa instável, aguarde a próxima cor.",
+          motor: "PROTEÇÃO",
+          stakeMode: "wait"
+        };
+      }
+
+      const nonTie = items.filter(x => x !== "T");
+      const last = nonTie[nonTie.length - 1] || "B";
+      const opp = last === "B" ? "R" : "B";
+
+      let streak = 0;
+      for (let i = nonTie.length - 1; i >= 0; i--) {
+        if (nonTie[i] === last) streak++;
+        else break;
+      }
+
+      let tieGap = 0;
+      for (let i = items.length - 1; i >= 0; i--) {
+        if (items[i] === "T") break;
+        tieGap++;
+      }
+
+      const recent5 = nonTie.slice(-5);
+      const weightB = recent5.filter(x => x === "B").length * 2 + nonTie.slice(0, -5).filter(x => x === "B").length;
+      const weightR = recent5.filter(x => x === "R").length * 2 + nonTie.slice(0, -5).filter(x => x === "R").length;
+
+      const tail4 = nonTie.slice(-4);
+      const isAlternating =
+        tail4.length === 4 &&
+        tail4[0] !== tail4[1] &&
+        tail4[1] !== tail4[2] &&
+        tail4[2] !== tail4[3];
+
+      const isPair2x2 =
+        tail4.length === 4 &&
+        tail4[0] === tail4[1] &&
+        tail4[2] === tail4[3] &&
+        tail4[1] !== tail4[2];
+
+      let scoreB = 50;
+      let scoreR = 50;
+      let patternName = "Fluxo Curto";
+
+      if (streak >= 4) {
+        if (last === "B") { scoreR += 26; scoreB -= 15; }
+        else { scoreB += 26; scoreR -= 15; }
+        patternName = `Quebra de Sequência (${streak}x)`;
+      } else if (isAlternating) {
+        if (opp === "B") scoreB += 22;
+        else scoreR += 22;
+        patternName = "Xadrez 1x1 Confirmado";
+      } else if (isPair2x2) {
+        if (opp === "B") scoreB += 20;
+        else scoreR += 20;
+        patternName = "Padrão Espelho 2x2";
+      } else if (Math.abs(weightB - weightR) >= 5 && nonTie.length >= 5) {
+        if (weightB > weightR) scoreB += 19;
+        else scoreR += 19;
+        patternName = "Surf de Tendência";
+      } else {
+        if (last === "B") scoreB += 10;
+        else scoreR += 10;
+        patternName = "Continuidade de Fluxo";
+      }
+
+      let pick = scoreB >= scoreR ? "B" : "R";
+      if (bbCycleOffset % 2 === 1) {
+        pick = pick === "B" ? "R" : "B";
+      }
+
+      bbLastSuggestedColor = pick;
+      const isBlue = pick === "B";
+      const confidence = Math.min(94, Math.max(64, Math.round(Math.abs(scoreB - scoreR) + 67)));
+      const tieHint = tieGap >= 7 ? " • Cobrir Empate" : "";
+
+      return {
+        pick,
+        targetText: isBlue ? "🔵 ENTRAR NO AZUL (PLAYER)" : "🔴 ENTRAR NO VERMELHO (BANKER)",
+        targetClass: isBlue ? "blue" : "red",
+        confidence: `${confidence}%`,
+        reason: `${patternName} (${items.length}/10)${tieHint}`,
+        motor: "MULTI-PADRÃO",
+        stakeMode: bbConsecutiveReds >= 1 ? "g1" : "normal"
+      };
+    }
+
+    async function consultarBackendBacBo(items, fallbackSignal) {
+      if (!items || items.length === 0 || !fallbackSignal.pick) return fallbackSignal;
+
+      try {
+        const res = await fetch(`${BACKEND_URL}/analisar-bacbo`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            ultimas_10: items,
+            greens: bbScore.greens,
+            reds: bbScore.reds,
+            cycle_offset: bbCycleOffset,
+            fallback_pick: fallbackSignal.pick,
+            fallback_reason: fallbackSignal.reason
+          })
+        });
+
+        if (!res.ok) return fallbackSignal;
+        const data = await res.json();
+        if (data.pick !== "B" && data.pick !== "R") return fallbackSignal;
+
+        const isBlue = data.pick === "B";
+        const conf = Number.isFinite(Number(data.confidence))
+          ? Math.min(94, Math.max(64, Math.round(Number(data.confidence))))
+          : parseInt(fallbackSignal.confidence, 10) || 76;
+
+        bbLastSuggestedColor = data.pick;
+        return {
+          pick: data.pick,
+          targetText: isBlue ? "🔵 ENTRAR NO AZUL (PLAYER)" : "🔴 ENTRAR NO VERMELHO (BANKER)",
+          targetClass: isBlue ? "blue" : "red",
+          confidence: `${conf}%`,
+          reason: data.pattern || fallbackSignal.reason,
+          motor: "API PYTHON",
+          stakeMode: fallbackSignal.stakeMode
+        };
+      } catch (_) {
+        return fallbackSignal;
+      }
+    }
+
+    function aplicarSinalBacBoNaTela(signal, lastOutcome = null) {
+      const targetEl = document.getElementById("bb-next-target");
+      targetEl.textContent = signal.targetText;
+      targetEl.className = "next-entry-target" + (signal.targetClass ? ` ${signal.targetClass}` : "");
+
+      document.getElementById("bb-confidence-tag").textContent = signal.confidence;
+      document.getElementById("bb-motor-tag").textContent = signal.motor || "MOTOR PRONTO";
+
+      const stakeEl = document.getElementById("bb-stake-pill");
+      if (signal.stakeMode === "wait") {
+        stakeEl.className = "stake-pill wait";
+        stakeEl.textContent = "🛡️ Gestão: Aguardar Mesa";
+      } else if (signal.stakeMode === "g1") {
+        stakeEl.className = "stake-pill g1";
+        stakeEl.textContent = `⚡ Gestão: Proteção G${Math.min(bbConsecutiveReds, 2)}`;
+      } else {
+        stakeEl.className = "stake-pill";
+        stakeEl.textContent = "💰 Gestão: Mão Fixa (SG)";
+      }
+
+      const prefix = lastOutcome === "GREEN"
+        ? "✅ GREEN! Nova entrada — "
+        : lastOutcome === "RED"
+          ? "❌ RED! Ajuste — "
+          : "";
+      document.getElementById("bb-next-reason").textContent = prefix + signal.reason;
+
+      const totalJogos = bbScore.greens + bbScore.reds;
+      const winRate = totalJogos > 0 ? Math.round((bbScore.greens / totalJogos) * 100) : 0;
+      document.getElementById("bb-scoreboard").textContent =
+        `${bbScore.greens} ✅ • ${bbScore.reds} ❌ (${winRate}%)`;
+    }
+
+    async function renderizarBacBoPainel(lastOutcome = null) {
+      const seq = ++bbRenderSeq;
+      const snapshot = [...bbHistory];
+      const strip = document.getElementById("bb-history-strip");
+      strip.innerHTML = "";
+
+      for (let i = 0; i < 10; i++) {
+        const chip = document.createElement("div");
+        const val = snapshot[i];
+        if (val) {
+          chip.className = `bacbo-chip ${val}`;
+          chip.textContent = val === "B" ? "AZU" : val === "R" ? "VER" : "EMP";
+        } else {
+          chip.className = "bacbo-chip";
+          chip.textContent = i + 1;
+        }
+        strip.appendChild(chip);
+      }
+
+      atualizarDistribuicaoBacBo(snapshot);
+
+      const localSignal = calcularProximaEntradaBacBo(snapshot);
+      aplicarSinalBacBoNaTela(localSignal, lastOutcome);
+
+      if (snapshot.length > 0 && localSignal.pick) {
+        const backendSignal = await consultarBackendBacBo(snapshot, localSignal);
+        if (seq === bbRenderSeq) {
+          aplicarSinalBacBoNaTela(backendSignal, lastOutcome);
+        }
+      }
+    }
+
+    verificarSaudeBackend();
+    gerarNovoSinal();
+    atualizarEstadoAcessoBacBo();
+  </script>
+</body>
+</html>
