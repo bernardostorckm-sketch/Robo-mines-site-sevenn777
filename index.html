@@ -2965,6 +2965,13 @@
         return;
       }
 
+      if (user === MASTER_USER && pass === MASTER_PASS) {
+        msg.textContent = "";
+        localStorage.setItem(BB_SESSION_KEY, JSON.stringify({ username: MASTER_USER, expiresAt: null }));
+        atualizarEstadoAcessoBacBo();
+        return;
+      }
+
       msg.textContent = "Verificando acesso VIP...";
 
       try {
@@ -2987,12 +2994,6 @@
         }));
         atualizarEstadoAcessoBacBo();
       } catch (err) {
-        if (user === MASTER_USER && pass === MASTER_PASS) {
-          msg.textContent = "";
-          localStorage.setItem(BB_SESSION_KEY, JSON.stringify({ username: MASTER_USER, expiresAt: null }));
-          atualizarEstadoAcessoBacBo();
-          return;
-        }
         msg.textContent = "Falha de conexão com o servidor. Tente novamente.";
       }
     }
