@@ -90,7 +90,7 @@
       transition: max-width 0.3s ease;
     }
 
-    /* Bac Bo mais largo e espaçoso */
+    /* Bac Bo e Admin mais largos e espaçosos */
     .app-container.expanded-bacbo {
       max-width: 580px;
     }
@@ -160,13 +160,14 @@
     }
 
     .badge-vip,
-    .btn-back {
+    .btn-back,
+    .btn-admin-pill {
       display: inline-flex;
       align-items: center;
       gap: 6px;
       background: rgba(255, 255, 255, 0.045);
       border: none;
-      padding: 7px 14px;
+      padding: 7px 13px;
       border-radius: 999px;
       font-size: 10.5px;
       font-weight: 800;
@@ -177,12 +178,20 @@
       transition: transform 0.16s ease, filter 0.16s ease, background 0.16s ease;
     }
 
-    .btn-back:hover {
-      filter: brightness(1.22);
-      background: rgba(255, 255, 255, 0.08);
+    .btn-admin-pill {
+      color: #fde047;
+      background: rgba(245, 158, 11, 0.12);
+      box-shadow: inset 0 1px 0 rgba(253, 224, 71, 0.3);
     }
 
-    .btn-back:active {
+    .btn-back:hover,
+    .btn-admin-pill:hover {
+      filter: brightness(1.22);
+      background: rgba(255, 255, 255, 0.09);
+    }
+
+    .btn-back:active,
+    .btn-admin-pill:active {
       transform: scale(0.95);
     }
 
@@ -1558,6 +1567,126 @@
       border-radius: 9px;
       box-shadow: inset 0 1px 0 rgba(110, 231, 183, 0.22);
     }
+
+    /* ==================== PAINEL ADMIN ==================== */
+    .admin-panel-card {
+      background:
+        radial-gradient(circle at 50% 0%, rgba(245, 158, 11, 0.18) 0%, transparent 60%),
+        linear-gradient(170deg, rgba(24, 15, 12, 0.96) 0%, rgba(7, 5, 6, 0.99) 100%);
+      border-radius: 24px;
+      padding: 20px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      box-shadow:
+        0 24px 52px rgba(0, 0, 0, 0.9),
+        inset 0 1px 0 rgba(253, 224, 71, 0.32);
+    }
+
+    .admin-metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    @media (min-width: 520px) {
+      .admin-metrics-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .admin-metric-box {
+      background: rgba(255, 255, 255, 0.03);
+      border-radius: 15px;
+      padding: 12px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      box-shadow: inset 0 1px 0 rgba(253, 224, 71, 0.16);
+    }
+
+    .admin-metric-label {
+      font-size: 9.5px;
+      font-weight: 800;
+      letter-spacing: 0.7px;
+      text-transform: uppercase;
+      color: #a1a1aa;
+    }
+
+    .admin-metric-val {
+      font-size: 20px;
+      font-weight: 900;
+      color: #fde047;
+    }
+
+    .admin-metric-sub {
+      font-size: 10px;
+      color: #d4d4d8;
+    }
+
+    .admin-section-box {
+      background: rgba(0, 0, 0, 0.45);
+      border-radius: 15px;
+      padding: 13px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    }
+
+    .admin-section-title {
+      font-size: 10.5px;
+      font-weight: 900;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      color: #fde047;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .admin-users-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      max-height: 190px;
+      overflow-y: auto;
+      font-size: 11px;
+    }
+
+    .admin-user-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.03);
+      padding: 8px 10px;
+      border-radius: 10px;
+      color: #e4e4e7;
+    }
+
+    .admin-grant-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .admin-actions-bar {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .admin-report-preview {
+      background: #060507;
+      color: #a1a1aa;
+      font-size: 10.5px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      white-space: pre-wrap;
+      line-height: 1.45;
+      max-height: 130px;
+      overflow-y: auto;
+    }
   </style>
 </head>
 <body>
@@ -1611,14 +1740,17 @@
             <span class="dot-online" id="api-status-dot"></span>
             <span id="api-status-text">SISTEMA ONLINE</span>
           </div>
-          <div class="badge-vip">
-            METODO VIP
-            <svg class="icon-vip-diamond" viewBox="0 0 64 64" fill="none">
-              <path d="M16 10H48L59 25L32 55L5 25L16 10Z" fill="url(#signalGemCenter)"/>
-              <path d="M16 10H48L42 25H22L16 10Z" fill="url(#signalGemTop)"/>
-              <path d="M5 25H22L32 55L5 25Z" fill="url(#signalGemLeft)"/>
-              <path d="M59 25H42L32 55L59 25Z" fill="url(#signalGemRight)"/>
-            </svg>
+          <div class="top-actions">
+            <button type="button" class="btn-admin-pill" onclick="abrirPainelAdmin()">🛡️ ADMIN</button>
+            <div class="badge-vip">
+              METODO VIP
+              <svg class="icon-vip-diamond" viewBox="0 0 64 64" fill="none">
+                <path d="M16 10H48L59 25L32 55L5 25L16 10Z" fill="url(#signalGemCenter)"/>
+                <path d="M16 10H48L42 25H22L16 10Z" fill="url(#signalGemTop)"/>
+                <path d="M5 25H22L32 55L5 25Z" fill="url(#signalGemLeft)"/>
+                <path d="M59 25H42L32 55L59 25Z" fill="url(#signalGemRight)"/>
+              </svg>
+            </div>
           </div>
         </div>
 
@@ -1700,6 +1832,7 @@
             MINES VIP
           </div>
           <div class="top-actions">
+            <button type="button" class="btn-admin-pill" onclick="abrirPainelAdmin()">🛡️ ADMIN</button>
             <button class="btn-back" onclick="voltarLobby()">← INÍCIO</button>
           </div>
         </div>
@@ -1767,6 +1900,7 @@
             SISTEMA ONLINE
           </div>
           <div class="top-actions">
+            <button type="button" class="btn-admin-pill" onclick="abrirPainelAdmin()">🛡️ ADMIN</button>
             <button class="btn-back" onclick="voltarLobby()">← INÍCIO</button>
           </div>
         </div>
@@ -1840,6 +1974,7 @@
             BAC BO BLACK VIP
           </div>
           <div class="top-actions">
+            <button type="button" class="btn-admin-pill" onclick="abrirPainelAdmin()">🛡️ ADMIN</button>
             <button class="btn-back" onclick="voltarLobby()">← INÍCIO</button>
           </div>
         </div>
@@ -2061,6 +2196,124 @@
         </div>
       </section>
 
+      <!-- 5. PAINEL DO ADMINISTRADOR -->
+      <section class="screen" id="screen-admin">
+        <div class="top-bar">
+          <div class="badge-online">
+            <span class="dot-online green"></span>
+            PAINEL ADMIN
+          </div>
+          <div class="top-actions">
+            <button type="button" class="btn-back" id="btn-admin-logout" style="display:none;" onclick="sairPainelAdmin()">Sair Admin</button>
+            <button type="button" class="btn-back" onclick="voltarLobby()">← INÍCIO</button>
+          </div>
+        </div>
+
+        <h1 class="luxury-title gold-edition">Painel Admin</h1>
+
+        <!-- Login Admin -->
+        <div class="admin-panel-card" id="admin-login-box">
+          <div class="royal-header-strip">
+            <span class="royal-edition-badge">🛡️ CONTROLE DO DESENVOLVEDOR</span>
+            <span class="royal-table-code">ACESSO RESTRITO</span>
+          </div>
+          <p class="luxury-sub">
+            Entre com suas credenciais de administrador para visualizar métricas, cliques na plataforma e usuários VIP.
+          </p>
+          <div class="vip-form">
+            <input type="text" id="admin-user-input" class="vip-input" placeholder="Login do administrador" autocomplete="username" />
+            <input type="password" id="admin-pass-input" class="vip-input" placeholder="Senha do administrador" autocomplete="current-password" />
+            <button type="button" class="btn-generate gold-btn" onclick="entrarPainelAdmin()">
+              ENTRAR NO PAINEL ADMIN
+            </button>
+            <div id="admin-login-feedback" class="vip-feedback"></div>
+          </div>
+        </div>
+
+        <!-- Dashboard Admin Autenticado -->
+        <div class="admin-panel-card" id="admin-dashboard-box" style="display:none;">
+          <div class="royal-header-strip">
+            <span class="royal-edition-badge">👑 MÉTRICAS & CONTROLE TOTAL</span>
+            <span class="royal-table-code" id="admin-backend-status">BACKEND: VERIFICANDO</span>
+          </div>
+
+          <div class="admin-metrics-grid">
+            <div class="admin-metric-box">
+              <span class="admin-metric-label">👥 Pessoas no Site</span>
+              <span class="admin-metric-val" id="adm-site-visits">0</span>
+              <span class="admin-metric-sub" id="adm-today-visits">Hoje: 0</span>
+            </div>
+
+            <div class="admin-metric-box">
+              <span class="admin-metric-label">💎 Cliques Plataforma</span>
+              <span class="admin-metric-val" id="adm-plat-clicks">0</span>
+              <span class="admin-metric-sub" id="adm-plat-share">0% das interações</span>
+            </div>
+
+            <div class="admin-metric-box">
+              <span class="admin-metric-label">👑 Usuários VIP</span>
+              <span class="admin-metric-val" id="adm-vip-count">0</span>
+              <span class="admin-metric-sub" id="adm-vip-status">Sessão atual: --</span>
+            </div>
+
+            <div class="admin-metric-box">
+              <span class="admin-metric-label">💣 Cliques Mines</span>
+              <span class="admin-metric-val" id="adm-mines-clicks">0</span>
+              <span class="admin-metric-sub">Abertura e novos sinais</span>
+            </div>
+
+            <div class="admin-metric-box">
+              <span class="admin-metric-label">🎲 Cliques Bac Bo</span>
+              <span class="admin-metric-val" id="adm-bacbo-clicks">0</span>
+              <span class="admin-metric-sub" id="adm-bb-winrate">Winrate: 0%</span>
+            </div>
+
+            <div class="admin-metric-box">
+              <span class="admin-metric-label">✈️ Cliques Telegram</span>
+              <span class="admin-metric-val" id="adm-tg-clicks">0</span>
+              <span class="admin-metric-sub">Canal de sinais ao vivo</span>
+            </div>
+          </div>
+
+          <!-- Liberar VIP Local por Login -->
+          <div class="admin-section-box">
+            <div class="admin-section-title">
+              <span>⚡ LIBERAR VIP MANUAL (60 DIAS)</span>
+            </div>
+            <div class="admin-grant-row">
+              <input type="text" id="admin-grant-user" class="vip-input" style="padding:10px 12px; font-size:12px;" placeholder="Login do usuário (ex: joao77)" />
+              <button type="button" class="btn-mini highlight" style="padding:0 14px; flex-shrink:0;" onclick="liberarVipManualAdmin()">
+                Liberar
+              </button>
+            </div>
+            <div id="admin-grant-msg" class="vip-feedback" style="text-align:left;"></div>
+          </div>
+
+          <!-- Lista de Usuários Registrados -->
+          <div class="admin-section-box">
+            <div class="admin-section-title">
+              <span>📋 CONTAS VIP REGISTRADAS</span>
+              <span id="adm-users-total-badge">0</span>
+            </div>
+            <div class="admin-users-list" id="adm-users-list"></div>
+          </div>
+
+          <!-- Resumo Exportável -->
+          <div class="admin-section-box">
+            <div class="admin-section-title">
+              <span>📊 RESUMO GERAL DO SISTEMA</span>
+            </div>
+            <div class="admin-report-preview" id="adm-report-preview"></div>
+          </div>
+
+          <div class="admin-actions-bar">
+            <button type="button" class="btn-mini" onclick="atualizarMetricasAdmin()">🔄 Atualizar</button>
+            <button type="button" class="btn-mini highlight" onclick="copiarRelatorioAdmin()">📋 Copiar</button>
+            <button type="button" class="btn-mini" style="background:rgba(239,68,68,0.22); color:#fca5a5;" onclick="resetarMetricasLocaisAdmin()">🗑️ Zerar</button>
+          </div>
+        </div>
+      </section>
+
     </div>
 
     <!-- BOLHAS LATERAIS (Exibidas apenas na tela inicial) -->
@@ -2098,7 +2351,7 @@
       </div>
 
       <div class="bubble-item" id="bubble-3">
-        <a href="https://www.instagram.com/gelife._sevenn?lqvp=dnJ4Y3RsMzRpczVm&utm_source=qr" target="_blank" rel="noopener noreferrer" class="bubble-btn">
+        <a href="https://www.instagram.com/gelife._sevenn?lqvp=dnJ4Y3RsMzRpczVm&utm_source=qr" target="_blank" rel="noopener noreferrer" class="bubble-btn" onclick="registrarEventoAdmin('instagramClicks')">
           <span class="bubble-orb">📸</span>
           <span class="bubble-texts">
             <span class="bubble-title">📸 INSTAGRAM</span>
@@ -2108,7 +2361,7 @@
       </div>
 
       <div class="bubble-item" id="bubble-4">
-        <a href="https://www.tiktok.com/@gelife077" target="_blank" rel="noopener noreferrer" class="bubble-btn">
+        <a href="https://www.tiktok.com/@gelife077" target="_blank" rel="noopener noreferrer" class="bubble-btn" onclick="registrarEventoAdmin('tiktokClicks')">
           <span class="bubble-orb">🎵</span>
           <span class="bubble-texts">
             <span class="bubble-title">🎵 TIKTOK</span>
@@ -2118,7 +2371,7 @@
       </div>
 
       <div class="bubble-item" id="bubble-5">
-        <a href="https://t.me/metodo777seven" target="_blank" rel="noopener noreferrer" class="bubble-btn bubble-telegram">
+        <a href="https://t.me/metodo777seven" target="_blank" rel="noopener noreferrer" class="bubble-btn bubble-telegram" onclick="registrarEventoAdmin('telegramClicks')">
           <span class="bubble-orb">✈️</span>
           <span class="bubble-texts">
             <span class="bubble-title">5. TELEGRAM VIP</span>
@@ -2128,7 +2381,7 @@
       </div>
 
       <div class="bubble-item" id="bubble-6">
-        <a href="https://2go4175745-gqf8hxfugmdvhjb4.a01.azurefd.net/?dl=brp16r" target="_blank" rel="noopener noreferrer" class="bubble-btn bubble-plat2">
+        <a href="https://2go4175745-gqf8hxfugmdvhjb4.a01.azurefd.net/?dl=brp16r" target="_blank" rel="noopener noreferrer" class="bubble-btn bubble-plat2" onclick="registrarEventoAdmin('platformClicks')">
           <span class="bubble-orb">
             <svg width="20" height="20" viewBox="0 0 64 64" fill="none">
               <path d="M8 43L12.5 18.5L23.5 30L32 13L40.5 30L51.5 18.5L56 43H8Z" fill="url(#appleCrownGold)"/>
@@ -2149,6 +2402,234 @@
 
   <script>
     const BACKEND_URL = "https://bacbo-pix-api-production.up.railway.app";
+    const ADMIN_LOGIN = "admin";
+    const ADMIN_PASS = "sevenn77";
+    const ADMIN_AUTH_KEY = "sevenn_admin_auth_v1";
+    const ADMIN_STATS_KEY = "sevenn_admin_stats_v1";
+
+    /* ==================== MÉTRICAS & ADMIN ==================== */
+    function getHojeChave() {
+      return new Date().toISOString().slice(0, 10);
+    }
+
+    function getAdminStats() {
+      const hoje = getHojeChave();
+      const padrao = {
+        siteVisits: 0,
+        todayVisits: 0,
+        lastVisitDay: hoje,
+        platformClicks: 0,
+        minesClicks: 0,
+        bacboClicks: 0,
+        telegramClicks: 0,
+        instagramClicks: 0,
+        tiktokClicks: 0,
+        lastUpdated: new Date().toLocaleString("pt-BR")
+      };
+      const raw = JSON.parse(localStorage.getItem(ADMIN_STATS_KEY) || "null");
+      const stats = Object.assign({}, padrao, raw || {});
+      if (stats.lastVisitDay !== hoje) {
+        stats.todayVisits = 0;
+        stats.lastVisitDay = hoje;
+      }
+      return stats;
+    }
+
+    function saveAdminStats(stats) {
+      stats.lastUpdated = new Date().toLocaleString("pt-BR");
+      localStorage.setItem(ADMIN_STATS_KEY, JSON.stringify(stats));
+    }
+
+    function registrarVisitaSite() {
+      const stats = getAdminStats();
+      stats.siteVisits = (stats.siteVisits || 0) + 1;
+      stats.todayVisits = (stats.todayVisits || 0) + 1;
+      saveAdminStats(stats);
+    }
+
+    function registrarEventoAdmin(campo) {
+      const stats = getAdminStats();
+      stats[campo] = (stats[campo] || 0) + 1;
+      saveAdminStats(stats);
+      if (document.getElementById("screen-admin").classList.contains("active")) {
+        atualizarMetricasAdmin();
+      }
+    }
+
+    function isAdminLogado() {
+      return sessionStorage.getItem(ADMIN_AUTH_KEY) === "1";
+    }
+
+    function abrirPainelAdmin() {
+      ocultarAlternativas();
+      esconderTodasTelas();
+      appContainerEl.classList.add("expanded-bacbo");
+      document.getElementById("screen-admin").classList.add("active");
+      sincronizarVisaoAdmin();
+    }
+
+    function sincronizarVisaoAdmin() {
+      const logado = isAdminLogado();
+      document.getElementById("admin-login-box").style.display = logado ? "none" : "flex";
+      document.getElementById("admin-dashboard-box").style.display = logado ? "flex" : "none";
+      document.getElementById("btn-admin-logout").style.display = logado ? "inline-flex" : "none";
+      if (logado) {
+        atualizarMetricasAdmin();
+      }
+    }
+
+    function entrarPainelAdmin() {
+      const u = (document.getElementById("admin-user-input").value || "").trim();
+      const p = (document.getElementById("admin-pass-input").value || "").trim();
+      const fb = document.getElementById("admin-login-feedback");
+
+      if (u === ADMIN_LOGIN && p === ADMIN_PASS) {
+        fb.textContent = "";
+        sessionStorage.setItem(ADMIN_AUTH_KEY, "1");
+        document.getElementById("admin-user-input").value = "";
+        document.getElementById("admin-pass-input").value = "";
+        sincronizarVisaoAdmin();
+      } else {
+        fb.textContent = "Login ou senha de administrador inválidos.";
+      }
+    }
+
+    function sairPainelAdmin() {
+      sessionStorage.removeItem(ADMIN_AUTH_KEY);
+      sincronizarVisaoAdmin();
+    }
+
+    function liberarVipManualAdmin() {
+      const targetUser = (document.getElementById("admin-grant-user").value || "").trim().toLowerCase();
+      const msgEl = document.getElementById("admin-grant-msg");
+      if (!targetUser || targetUser.length < 2) {
+        msgEl.textContent = "Digite um login válido para liberar o VIP.";
+        return;
+      }
+      const db = getUsersDB();
+      const expiresAt = Date.now() + TWO_MONTHS_MS;
+      const existente = db[targetUser] || { username: targetUser, password: "", email: "manual@vip" };
+      existente.expiresAt = expiresAt;
+      db[targetUser] = existente;
+      saveUsersDB(db);
+      document.getElementById("admin-grant-user").value = "";
+      msgEl.textContent = `VIP liberado para "${targetUser}" até ${new Date(expiresAt).toLocaleDateString("pt-BR")}.`;
+      atualizarMetricasAdmin();
+    }
+
+    function resetarMetricasLocaisAdmin() {
+      const hoje = getHojeChave();
+      saveAdminStats({
+        siteVisits: 1,
+        todayVisits: 1,
+        lastVisitDay: hoje,
+        platformClicks: 0,
+        minesClicks: 0,
+        bacboClicks: 0,
+        telegramClicks: 0,
+        instagramClicks: 0,
+        tiktokClicks: 0
+      });
+      atualizarMetricasAdmin();
+    }
+
+    function montarRelatorioTexto(stats, usersArr, session) {
+      const totalCliques =
+        (stats.platformClicks || 0) +
+        (stats.minesClicks || 0) +
+        (stats.bacboClicks || 0) +
+        (stats.telegramClicks || 0) +
+        (stats.instagramClicks || 0) +
+        (stats.tiktokClicks || 0);
+      const totalJogos = (bbScore.greens || 0) + (bbScore.reds || 0);
+      const winRate = totalJogos > 0 ? Math.round((bbScore.greens / totalJogos) * 100) : 0;
+
+      return [
+        `=== RELATÓRIO METODO SEVENN (${stats.lastUpdated}) ===`,
+        `• Pessoas / Visitas no site: ${stats.siteVisits} (Hoje: ${stats.todayVisits})`,
+        `• Cliques na Plataforma: ${stats.platformClicks}`,
+        `• Usuários VIP cadastrados: ${usersArr.length} | Sessão ativa: ${session ? session.username : "Nenhuma"}`,
+        `• Interações — Mines: ${stats.minesClicks} | Bac Bo: ${stats.bacboClicks} | Telegram: ${stats.telegramClicks}`,
+        `• Redes — Insta: ${stats.instagramClicks} | TikTok: ${stats.tiktokClicks} | Total cliques: ${totalCliques}`,
+        `• Placar Bac Bo: ${bbScore.greens} GREEN / ${bbScore.reds} RED (${winRate}%)`
+      ].join("\n");
+    }
+
+    async function atualizarMetricasAdmin() {
+      const stats = getAdminStats();
+      const db = getUsersDB();
+      const usersArr = Object.values(db);
+      const session = getActiveSession();
+
+      let backendStats = null;
+      const statusBadge = document.getElementById("admin-backend-status");
+      try {
+        const res = await fetch(`${BACKEND_URL}/admin/stats`);
+        if (res.ok) {
+          backendStats = await res.json();
+          statusBadge.textContent = "BACKEND: CONECTADO";
+        } else {
+          statusBadge.textContent = "BACKEND: LOCAL";
+        }
+      } catch (_) {
+        statusBadge.textContent = "BACKEND: LOCAL";
+      }
+
+      const siteVisits = backendStats?.site_visits ?? stats.siteVisits ?? 0;
+      const platformClicks = backendStats?.platform_clicks ?? stats.platformClicks ?? 0;
+      const vipTotal = backendStats?.vip_users_count ?? usersArr.length;
+
+      const totalInteracoes =
+        platformClicks +
+        (stats.minesClicks || 0) +
+        (stats.bacboClicks || 0) +
+        (stats.telegramClicks || 0) +
+        (stats.instagramClicks || 0) +
+        (stats.tiktokClicks || 0);
+
+      const platShare = totalInteracoes > 0 ? Math.round((platformClicks / totalInteracoes) * 100) : 0;
+      const totalJogos = (bbScore.greens || 0) + (bbScore.reds || 0);
+      const winRate = totalJogos > 0 ? Math.round((bbScore.greens / totalJogos) * 100) : 0;
+
+      document.getElementById("adm-site-visits").textContent = siteVisits;
+      document.getElementById("adm-today-visits").textContent = `Hoje: ${stats.todayVisits || 0}`;
+      document.getElementById("adm-plat-clicks").textContent = platformClicks;
+      document.getElementById("adm-plat-share").textContent = `${platShare}% dos cliques`;
+      document.getElementById("adm-vip-count").textContent = vipTotal;
+      document.getElementById("adm-vip-status").textContent = session ? `Ativo: ${session.username}` : "Sessão: deslogado";
+      document.getElementById("adm-mines-clicks").textContent = stats.minesClicks || 0;
+      document.getElementById("adm-bacbo-clicks").textContent = stats.bacboClicks || 0;
+      document.getElementById("adm-bb-winrate").textContent = `Winrate: ${winRate}% (${bbScore.greens}G/${bbScore.reds}R)`;
+      document.getElementById("adm-tg-clicks").textContent = stats.telegramClicks || 0;
+
+      const listEl = document.getElementById("adm-users-list");
+      document.getElementById("adm-users-total-badge").textContent = `${usersArr.length} contas`;
+      if (usersArr.length === 0) {
+        listEl.innerHTML = `<div class="admin-user-row"><span>Nenhuma conta VIP salva neste navegador ainda.</span></div>`;
+      } else {
+        listEl.innerHTML = usersArr.map(u => {
+          const ativo = !u.expiresAt || Date.now() <= u.expiresAt;
+          const validade = u.expiresAt ? new Date(u.expiresAt).toLocaleDateString("pt-BR") : "Ilimitado";
+          return `
+            <div class="admin-user-row">
+              <span><strong>${u.username}</strong> • ${u.email || "sem e-mail"}</span>
+              <span>${ativo ? "✅ VIP" : "⌛ Expirado"} (${validade})</span>
+            </div>
+          `;
+        }).join("");
+      }
+
+      document.getElementById("adm-report-preview").textContent = montarRelatorioTexto(stats, usersArr, session);
+    }
+
+    function copiarRelatorioAdmin() {
+      const txt = document.getElementById("adm-report-preview").textContent;
+      if (!txt) return;
+      navigator.clipboard.writeText(txt);
+      const msg = document.getElementById("admin-grant-msg");
+      msg.textContent = "Relatório do Admin copiado para a área de transferência!";
+      setTimeout(() => { msg.textContent = ""; }, 1800);
+    }
 
     /* Gerar Partículas de Luxo no Fundo */
     (function criarParticulasLuxo() {
@@ -2175,6 +2656,7 @@
     const screenCoverEl = document.getElementById('screen-cover');
     const screenMinesEl = document.getElementById('screen-mines');
     const screenBacBoEl = document.getElementById('screen-bacbo');
+    const screenAdminEl = document.getElementById('screen-admin');
 
     const gridEl = document.getElementById('mines-grid');
     const precisionEl = document.getElementById('precision-value');
@@ -2229,6 +2711,7 @@
       screenCoverEl.classList.remove('active');
       screenMinesEl.classList.remove('active');
       screenBacBoEl.classList.remove('active');
+      screenAdminEl.classList.remove('active');
       appContainerEl.classList.remove('expanded-bacbo');
     }
 
@@ -2244,6 +2727,7 @@
     }
 
     function abrirSinalMines() {
+      registrarEventoAdmin('minesClicks');
       ocultarAlternativas();
       esconderTodasTelas();
       screenMinesEl.classList.add('active');
@@ -2251,6 +2735,7 @@
     }
 
     function abrirBacBoVip() {
+      registrarEventoAdmin('bacboClicks');
       ocultarAlternativas();
       esconderTodasTelas();
       appContainerEl.classList.add('expanded-bacbo');
@@ -2300,6 +2785,7 @@
 
     function selecionarQtdMinas(qtd, btnEl) {
       vibrarTatil(14);
+      registrarEventoAdmin('minesClicks');
       selectedMinesCount = qtd;
       document.querySelectorAll('#mines-selector-row .mine-opt-btn').forEach(b => b.classList.remove('active'));
       if (btnEl) btnEl.classList.add('active');
@@ -2971,10 +3457,10 @@
       }
     }
 
+    registrarVisitaSite();
     verificarSaudeBackend();
     gerarNovoSinal();
     atualizarEstadoAcessoBacBo();
   </script>
 </body>
 </html>
-```[cite: 1]
