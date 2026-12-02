@@ -50,7 +50,7 @@
     }
 
     .particle.gold {
-      background: radial-gradient(circle, rgba(253, 224, 71, 0.7) 0%, rgba(245, 158, 11, 0) 70%);
+      background: radial-gradient(circle, rgba(253, 224, 71, 0.75) 0%, rgba(245, 158, 11, 0) 70%);
     }
 
     @keyframes floatUp {
@@ -191,6 +191,13 @@
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       filter: drop-shadow(0 6px 24px rgba(230, 20, 35, 0.42));
+    }
+
+    .luxury-title.gold-edition {
+      background: linear-gradient(180deg, #fffbeb 0%, #fde047 42%, #d97706 82%, #78350f 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 6px 24px rgba(245, 158, 11, 0.42));
     }
 
     .luxury-sub {
@@ -369,6 +376,17 @@
       transition: transform 0.16s ease, filter 0.2s ease;
     }
 
+    .btn-generate.gold-btn {
+      background:
+        radial-gradient(ellipse 80% 120% at 50% 50%, rgba(217, 119, 6, 0.72) 0%, rgba(69, 26, 3, 0.92) 55%, rgba(10, 8, 6, 0.99) 100%),
+        linear-gradient(90deg, #090806 0%, #291505 50%, #090806 100%);
+      box-shadow:
+        0 14px 28px rgba(0, 0, 0, 0.84),
+        0 0 24px rgba(245, 158, 11, 0.32),
+        inset 0 1px 0 rgba(254, 240, 138, 0.38),
+        inset 0 -2px 4px rgba(0, 0, 0, 0.82);
+    }
+
     .btn-generate::after {
       content: "";
       position: absolute;
@@ -376,7 +394,7 @@
       left: -120%;
       width: 65%;
       height: 100%;
-      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.16), transparent);
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.18), transparent);
       transform: skewX(-22deg);
       animation: shimmerSweep 3.8s infinite;
     }
@@ -467,11 +485,20 @@
 
     .bubble-btn.bubble-bacbo {
       background:
-        radial-gradient(circle at 20% 50%, rgba(245, 158, 11, 0.34) 0%, rgba(30, 11, 15, 0.96) 55%, rgba(10, 7, 9, 0.99) 100%);
+        radial-gradient(circle at 20% 50%, rgba(245, 158, 11, 0.36) 0%, rgba(30, 11, 15, 0.96) 55%, rgba(10, 7, 9, 0.99) 100%);
       box-shadow:
         0 12px 26px rgba(0, 0, 0, 0.84),
-        0 0 22px rgba(245, 158, 11, 0.3),
-        inset 0 1px 0 rgba(253, 224, 71, 0.34);
+        0 0 22px rgba(245, 158, 11, 0.32),
+        inset 0 1px 0 rgba(253, 224, 71, 0.36);
+    }
+
+    .bubble-btn.bubble-telegram {
+      background:
+        radial-gradient(circle at 20% 50%, rgba(239, 68, 68, 0.42) 0%, rgba(28, 10, 14, 0.96) 60%, rgba(10, 7, 9, 0.99) 100%);
+      box-shadow:
+        0 12px 26px rgba(0, 0, 0, 0.82),
+        0 0 20px rgba(239, 68, 68, 0.3),
+        inset 0 1px 0 rgba(254, 202, 202, 0.34);
     }
 
     .bubble-btn:hover {
@@ -537,7 +564,12 @@
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-      max-width: 230px;
+      max-width: 240px;
+    }
+
+    .bubble-sub.hot {
+      color: #fda4af;
+      font-weight: 700;
     }
 
     /* Capa do Mines */
@@ -828,71 +860,114 @@
     .icon-vip-diamond { width: 15px; height: 15px; flex-shrink: 0; }
     .icon-btn-diamond { width: 21px; height: 21px; flex-shrink: 0; }
 
-    /* ==================== BAC BO VIP ==================== */
+    /* ==================== BAC BO VIP — NOVO VISUAL BLACK & GOLD IMPERIAL ==================== */
+    .bacbo-royal-shell {
+      position: relative;
+      border-radius: 26px;
+      padding: 1.5px;
+      background: linear-gradient(145deg, rgba(253, 224, 71, 0.55) 0%, rgba(220, 38, 38, 0.45) 48%, rgba(251, 191, 36, 0.2) 100%);
+      box-shadow:
+        0 26px 55px rgba(0, 0, 0, 0.92),
+        0 0 36px rgba(245, 158, 11, 0.16);
+      transition: box-shadow 0.35s ease, transform 0.25s ease;
+    }
+
+    .bacbo-royal-shell.flash-green {
+      box-shadow:
+        0 26px 55px rgba(0, 0, 0, 0.92),
+        0 0 42px rgba(16, 185, 129, 0.55);
+    }
+
+    .bacbo-royal-shell.flash-red {
+      box-shadow:
+        0 26px 55px rgba(0, 0, 0, 0.92),
+        0 0 42px rgba(239, 68, 68, 0.55);
+    }
+
     .bacbo-card {
       background:
-        radial-gradient(circle at 50% 0%, rgba(205, 18, 28, 0.24) 0%, transparent 65%),
-        linear-gradient(165deg, rgba(255, 255, 255, 0.038) 0%, rgba(9, 5, 7, 0.96) 100%);
-      border-radius: 24px;
+        radial-gradient(circle at 50% -10%, rgba(245, 158, 11, 0.18) 0%, transparent 55%),
+        radial-gradient(circle at 85% 95%, rgba(190, 18, 60, 0.18) 0%, transparent 55%),
+        linear-gradient(170deg, #120d0c 0%, #070506 58%, #040304 100%);
+      border-radius: 25px;
       padding: 18px 16px;
       display: flex;
       flex-direction: column;
-      gap: 12px;
-      box-shadow:
-        0 20px 44px rgba(0, 0, 0, 0.86),
-        inset 0 1px 0 rgba(255, 100, 110, 0.26);
-      transition: box-shadow 0.3s ease;
+      gap: 13px;
     }
 
-    .bacbo-card.flash-green {
-      box-shadow:
-        0 20px 44px rgba(0, 0, 0, 0.86),
-        0 0 32px rgba(16, 185, 129, 0.42),
-        inset 0 1px 0 rgba(110, 231, 183, 0.5);
+    .royal-header-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 7px 11px;
+      border-radius: 13px;
+      background: linear-gradient(90deg, rgba(251, 191, 36, 0.12), rgba(220, 38, 38, 0.12));
+      box-shadow: inset 0 1px 0 rgba(253, 224, 71, 0.24);
     }
 
-    .bacbo-card.flash-red {
-      box-shadow:
-        0 20px 44px rgba(0, 0, 0, 0.86),
-        0 0 32px rgba(239, 68, 68, 0.42),
-        inset 0 1px 0 rgba(254, 202, 202, 0.5);
+    .royal-edition-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 10px;
+      font-weight: 900;
+      letter-spacing: 0.95px;
+      text-transform: uppercase;
+      color: #fde047;
+    }
+
+    .royal-table-code {
+      font-size: 9.5px;
+      font-weight: 800;
+      letter-spacing: 0.6px;
+      color: #d4d4d8;
+      background: rgba(0, 0, 0, 0.45);
+      padding: 3px 8px;
+      border-radius: 999px;
     }
 
     .auth-tabs {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 8px;
-      background: rgba(0, 0, 0, 0.48);
+      background: rgba(0, 0, 0, 0.55);
       padding: 5px;
       border-radius: 14px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
     }
 
     .auth-tab {
       border: none;
       background: transparent;
       color: #a1a1aa;
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 800;
       padding: 10px 8px;
       border-radius: 10px;
       cursor: pointer;
       text-transform: uppercase;
-      letter-spacing: 0.6px;
+      letter-spacing: 0.65px;
       transition: all 0.2s ease;
     }
 
     .auth-tab.active {
-      background: linear-gradient(135deg, #be123c, #7f1d1d);
+      background: linear-gradient(135deg, #d97706 0%, #991b1b 100%);
       color: #ffffff;
-      box-shadow: 0 4px 14px rgba(190, 18, 60, 0.42);
+      box-shadow: 0 4px 16px rgba(217, 119, 6, 0.38);
     }
 
     .offer-banner {
-      background: linear-gradient(135deg, rgba(195, 18, 28, 0.3), rgba(245, 158, 11, 0.2));
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 50% 0%, rgba(251, 191, 36, 0.26) 0%, transparent 70%),
+        linear-gradient(145deg, rgba(40, 22, 10, 0.9), rgba(24, 9, 12, 0.95));
       border-radius: 16px;
       padding: 14px 12px;
       text-align: center;
-      box-shadow: inset 0 1px 0 rgba(253, 224, 71, 0.28);
+      box-shadow: inset 0 1px 0 rgba(253, 224, 71, 0.36);
     }
 
     .offer-old {
@@ -902,11 +977,11 @@
     }
 
     .offer-new {
-      font-size: 25px;
+      font-size: 26px;
       font-weight: 900;
-      color: #fbbf24;
+      color: #fde047;
       margin: 2px 0;
-      text-shadow: 0 0 16px rgba(251, 191, 36, 0.32);
+      text-shadow: 0 0 18px rgba(251, 191, 36, 0.38);
     }
 
     .offer-badge {
@@ -916,10 +991,11 @@
       font-weight: 800;
       letter-spacing: 0.8px;
       text-transform: uppercase;
-      background: #dc2626;
+      background: linear-gradient(90deg, #b91c1c, #dc2626);
       color: #ffffff;
-      padding: 4px 10px;
+      padding: 4px 11px;
       border-radius: 999px;
+      box-shadow: 0 4px 12px rgba(220, 38, 38, 0.35);
     }
 
     .vip-form {
@@ -933,7 +1009,7 @@
       border: none;
       border-radius: 12px;
       padding: 12px 14px;
-      background: rgba(255, 255, 255, 0.055);
+      background: rgba(255, 255, 255, 0.05);
       color: #ffffff;
       font-size: 13px;
       outline: none;
@@ -941,16 +1017,17 @@
     }
 
     .vip-input:focus {
-      box-shadow: 0 0 0 1.5px #ff474b, inset 0 1px 0 rgba(255, 255, 255, 0.14);
+      box-shadow: 0 0 0 1.5px #fbbf24, inset 0 1px 0 rgba(255, 255, 255, 0.14);
     }
 
     .pix-panel {
       display: none;
       flex-direction: column;
       gap: 10px;
-      background: rgba(0, 0, 0, 0.48);
+      background: rgba(0, 0, 0, 0.55);
       border-radius: 14px;
       padding: 14px;
+      box-shadow: inset 0 1px 0 rgba(253, 224, 71, 0.22);
     }
 
     .pix-panel.active { display: flex; }
@@ -958,7 +1035,7 @@
     .pix-qr {
       width: 170px;
       height: 170px;
-      border-radius: 10px;
+      border-radius: 12px;
       background: #ffffff;
       padding: 6px;
       margin: 0 auto;
@@ -1008,12 +1085,13 @@
       justify-content: space-between;
       align-items: center;
       gap: 8px;
-      background: rgba(16, 185, 129, 0.14);
+      background: linear-gradient(90deg, rgba(16, 185, 129, 0.16), rgba(251, 191, 36, 0.12));
       color: #6ee7b7;
       padding: 8px 12px;
       border-radius: 12px;
       font-size: 11px;
       font-weight: 700;
+      box-shadow: inset 0 1px 0 rgba(110, 231, 183, 0.24);
     }
 
     .mark-options-hint {
@@ -1021,50 +1099,53 @@
       align-items: center;
       justify-content: center;
       gap: 8px;
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 900;
-      letter-spacing: 0.9px;
+      letter-spacing: 1px;
       text-transform: uppercase;
-      color: #ffa3a8;
-      background: rgba(190, 20, 32, 0.24);
+      color: #fde047;
+      background: rgba(217, 119, 6, 0.2);
       padding: 6px 14px;
       border-radius: 999px;
       margin: 0 auto;
       box-shadow:
-        0 0 16px rgba(225, 28, 42, 0.28),
-        inset 0 1px 0 rgba(255, 200, 205, 0.28);
+        0 0 18px rgba(245, 158, 11, 0.26),
+        inset 0 1px 0 rgba(254, 240, 138, 0.34);
       animation: bounceArrow 1.3s ease-in-out infinite;
     }
 
     .mark-options-hint .down-arrows {
-      color: #ff4d57;
+      color: #fbbf24;
       font-size: 12px;
       letter-spacing: 1px;
     }
 
+    /* Botões de Dados 3D VIP */
     .bacbo-colors-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 9px;
+      gap: 10px;
     }
 
     .color-pick-btn {
+      position: relative;
+      overflow: hidden;
       border: none;
-      border-radius: 14px;
-      padding: 12px 6px;
+      border-radius: 16px;
+      padding: 13px 6px 11px;
       cursor: pointer;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 4px;
+      gap: 6px;
       color: #ffffff;
-      transition: transform 0.15s ease, filter 0.15s ease;
+      transition: transform 0.16s ease, filter 0.16s ease, box-shadow 0.16s ease;
     }
 
     .color-pick-btn:hover {
-      transform: translateY(-2px);
-      filter: brightness(1.13);
+      transform: translateY(-3px) scale(1.02);
+      filter: brightness(1.14);
     }
 
     .color-pick-btn:active {
@@ -1072,30 +1153,51 @@
     }
 
     .color-pick-btn.player {
-      background: radial-gradient(circle at 50% 0%, #3b82f6 0%, #1d4ed8 58%, #172554 100%);
-      box-shadow: 0 8px 18px rgba(37, 99, 235, 0.4), inset 0 1px 0 rgba(191, 219, 254, 0.48);
+      background:
+        radial-gradient(circle at 50% 0%, rgba(96, 165, 250, 0.48) 0%, transparent 65%),
+        linear-gradient(160deg, #1e3a8a 0%, #172554 62%, #0b132b 100%);
+      box-shadow:
+        0 10px 22px rgba(29, 78, 216, 0.42),
+        inset 0 1px 0 rgba(191, 219, 254, 0.55);
     }
 
     .color-pick-btn.banker {
-      background: radial-gradient(circle at 50% 0%, #ef4444 0%, #b91c1c 58%, #450a0a 100%);
-      box-shadow: 0 8px 18px rgba(220, 38, 38, 0.4), inset 0 1px 0 rgba(254, 202, 202, 0.48);
+      background:
+        radial-gradient(circle at 50% 0%, rgba(248, 113, 113, 0.48) 0%, transparent 65%),
+        linear-gradient(160deg, #991b1b 0%, #450a0a 62%, #1f0505 100%);
+      box-shadow:
+        0 10px 22px rgba(220, 38, 38, 0.42),
+        inset 0 1px 0 rgba(254, 202, 202, 0.55);
     }
 
     .color-pick-btn.tie {
-      background: radial-gradient(circle at 50% 0%, #fde047 0%, #eab308 58%, #713f12 100%);
-      color: #111827;
-      box-shadow: 0 8px 18px rgba(234, 179, 8, 0.36), inset 0 1px 0 rgba(254, 249, 195, 0.68);
+      background:
+        radial-gradient(circle at 50% 0%, rgba(254, 240, 138, 0.55) 0%, transparent 65%),
+        linear-gradient(160deg, #ca8a04 0%, #713f12 62%, #291805 100%);
+      color: #fef9c3;
+      box-shadow:
+        0 10px 22px rgba(234, 179, 8, 0.36),
+        inset 0 1px 0 rgba(254, 249, 195, 0.68);
     }
 
-    .color-pick-icon { font-size: 18px; line-height: 1; }
-    .color-pick-name { font-size: 11px; font-weight: 900; letter-spacing: 0.5px; text-transform: uppercase; }
-    .color-pick-sub { font-size: 9.5px; font-weight: 700; opacity: 0.88; }
+    .dice-3d-icon {
+      width: 34px;
+      height: 34px;
+      filter: drop-shadow(0 5px 8px rgba(0, 0, 0, 0.65));
+    }
 
-    /* Barra de Distribuição */
+    .color-pick-name { font-size: 11px; font-weight: 900; letter-spacing: 0.6px; text-transform: uppercase; }
+    .color-pick-sub { font-size: 9.5px; font-weight: 700; opacity: 0.85; }
+
+    /* Barra de Distribuição Luxo */
     .dist-bar-wrap {
       display: flex;
       flex-direction: column;
-      gap: 5px;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.02);
+      padding: 9px 11px;
+      border-radius: 12px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
     }
 
     .dist-labels {
@@ -1103,78 +1205,111 @@
       justify-content: space-between;
       font-size: 10px;
       font-weight: 800;
-      color: #a1a1aa;
+      color: #d4d4d8;
     }
 
     .dist-track {
       width: 100%;
-      height: 6px;
+      height: 7px;
       border-radius: 999px;
       background: rgba(255, 255, 255, 0.06);
       overflow: hidden;
       display: flex;
+      gap: 2px;
     }
 
-    .dist-seg.b { background: #3b82f6; transition: width 0.25s ease; }
-    .dist-seg.r { background: #ef4444; transition: width 0.25s ease; }
-    .dist-seg.t { background: #facc15; transition: width 0.25s ease; }
+    .dist-seg.b { background: linear-gradient(90deg, #2563eb, #60a5fa); transition: width 0.28s ease; border-radius: 999px; }
+    .dist-seg.r { background: linear-gradient(90deg, #dc2626, #f87171); transition: width 0.28s ease; border-radius: 999px; }
+    .dist-seg.t { background: linear-gradient(90deg, #eab308, #fde047); transition: width 0.28s ease; border-radius: 999px; }
 
-    /* Barra dos 10 Últimos Resultados */
+    /* Tabuleiro VIP dos 10 Últimos Resultados */
+    .bacbo-board-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .bacbo-board-title {
+      display: flex;
+      justify-content: space-between;
+      font-size: 9.5px;
+      font-weight: 800;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      color: #a1a1aa;
+      padding: 0 2px;
+    }
+
     .bacbo-history-strip {
       display: grid;
       grid-template-columns: repeat(10, 1fr);
       gap: 5px;
+      background: rgba(0, 0, 0, 0.45);
+      padding: 7px;
+      border-radius: 13px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
     }
 
     .bacbo-chip {
       aspect-ratio: 1 / 1;
       border-radius: 9px;
-      background: rgba(255, 255, 255, 0.04);
+      background: rgba(255, 255, 255, 0.035);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 10px;
+      font-size: 9.5px;
       font-weight: 900;
-      color: #71717a;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      color: #52525b;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
       transition: transform 0.2s ease;
     }
 
     .bacbo-chip.B {
-      background: linear-gradient(145deg, #2563eb, #1e40af);
+      background: linear-gradient(145deg, #3b82f6, #1d4ed8);
       color: #ffffff;
-      box-shadow: 0 0 10px rgba(59, 130, 246, 0.45);
-      animation: chipPop 0.22s ease;
+      box-shadow: 0 0 12px rgba(59, 130, 246, 0.52), inset 0 1px 0 rgba(219, 234, 254, 0.5);
+      animation: chipPop 0.24s ease;
     }
 
     .bacbo-chip.R {
-      background: linear-gradient(145deg, #dc2626, #991b1b);
+      background: linear-gradient(145deg, #ef4444, #b91c1c);
       color: #ffffff;
-      box-shadow: 0 0 10px rgba(239, 68, 68, 0.45);
-      animation: chipPop 0.22s ease;
+      box-shadow: 0 0 12px rgba(239, 68, 68, 0.52), inset 0 1px 0 rgba(254, 226, 226, 0.5);
+      animation: chipPop 0.24s ease;
     }
 
     .bacbo-chip.T {
-      background: linear-gradient(145deg, #facc15, #ca8a04);
+      background: linear-gradient(145deg, #fde047, #ca8a04);
       color: #111827;
-      box-shadow: 0 0 10px rgba(250, 204, 21, 0.45);
-      animation: chipPop 0.22s ease;
+      box-shadow: 0 0 12px rgba(250, 204, 21, 0.52), inset 0 1px 0 rgba(254, 249, 195, 0.7);
+      animation: chipPop 0.24s ease;
+    }
+
+    .bacbo-chip.latest {
+      outline: 1.5px solid #fde047;
+      transform: scale(1.08);
     }
 
     @keyframes chipPop {
-      from { transform: scale(0.75); }
+      from { transform: scale(0.72); }
       to { transform: scale(1); }
     }
 
-    /* Card de Próxima Entrada + Gestão + Green/Red */
+    /* Card Imperial de Próxima Entrada + Gestão + Green/Red */
     .next-entry-box {
-      background: linear-gradient(155deg, rgba(32, 12, 16, 0.97), rgba(10, 7, 9, 0.99));
-      border-radius: 16px;
-      padding: 14px;
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 15% 15%, rgba(251, 191, 36, 0.14) 0%, transparent 55%),
+        linear-gradient(155deg, rgba(28, 16, 14, 0.98), rgba(9, 6, 7, 0.99));
+      border-radius: 18px;
+      padding: 15px 14px;
       display: flex;
       flex-direction: column;
-      gap: 10px;
-      box-shadow: inset 0 1px 0 rgba(255, 115, 125, 0.26), 0 12px 26px rgba(0, 0, 0, 0.68);
+      gap: 11px;
+      box-shadow:
+        inset 0 1px 0 rgba(253, 224, 71, 0.34),
+        0 14px 28px rgba(0, 0, 0, 0.75);
     }
 
     .next-entry-header {
@@ -1182,19 +1317,27 @@
       justify-content: space-between;
       align-items: center;
       font-size: 10px;
-      font-weight: 800;
-      letter-spacing: 0.8px;
+      font-weight: 900;
+      letter-spacing: 0.85px;
       text-transform: uppercase;
-      color: #fda4af;
+      color: #fde047;
       gap: 6px;
     }
 
     .motor-pill {
       font-size: 9px;
-      padding: 2px 7px;
+      padding: 2px 8px;
       border-radius: 999px;
-      background: rgba(16, 185, 129, 0.18);
+      background: rgba(16, 185, 129, 0.2);
       color: #6ee7b7;
+    }
+
+    .stake-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
     }
 
     .stake-pill {
@@ -1203,21 +1346,30 @@
       gap: 5px;
       font-size: 10px;
       font-weight: 800;
-      padding: 3px 9px;
+      padding: 4px 10px;
       border-radius: 999px;
       background: rgba(251, 191, 36, 0.16);
-      color: #fcd34d;
-      width: fit-content;
+      color: #fde047;
+      box-shadow: inset 0 1px 0 rgba(253, 224, 71, 0.24);
     }
 
     .stake-pill.g1 {
-      background: rgba(249, 115, 22, 0.22);
+      background: rgba(249, 115, 22, 0.24);
       color: #fdba74;
     }
 
     .stake-pill.wait {
       background: rgba(161, 161, 170, 0.16);
       color: #d4d4d8;
+    }
+
+    .pattern-pill {
+      font-size: 9.5px;
+      font-weight: 800;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.05);
+      color: #fda4af;
     }
 
     .next-entry-row {
@@ -1231,24 +1383,24 @@
       flex: 1;
       display: flex;
       flex-direction: column;
-      gap: 4px;
+      gap: 5px;
     }
 
     .next-entry-target {
-      font-size: 15px;
+      font-size: 15.5px;
       font-weight: 900;
-      letter-spacing: 0.3px;
+      letter-spacing: 0.35px;
       color: #ffffff;
     }
 
-    .next-entry-target.blue { color: #60a5fa; text-shadow: 0 0 14px rgba(96, 165, 250, 0.4); }
-    .next-entry-target.red { color: #f87171; text-shadow: 0 0 14px rgba(248, 113, 113, 0.4); }
-    .next-entry-target.wait { color: #fbbf24; }
+    .next-entry-target.blue { color: #60a5fa; text-shadow: 0 0 16px rgba(96, 165, 250, 0.48); }
+    .next-entry-target.red { color: #f87171; text-shadow: 0 0 16px rgba(248, 113, 113, 0.48); }
+    .next-entry-target.wait { color: #fde047; }
 
     .next-entry-reason {
       font-size: 11px;
-      color: #a1a1aa;
-      line-height: 1.35;
+      color: #d4d4d8;
+      line-height: 1.4;
     }
 
     .result-side-btns {
@@ -1260,11 +1412,11 @@
 
     .btn-outcome {
       border: none;
-      border-radius: 10px;
-      padding: 8px 12px;
+      border-radius: 11px;
+      padding: 9px 12px;
       font-size: 11px;
       font-weight: 900;
-      letter-spacing: 0.5px;
+      letter-spacing: 0.55px;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
@@ -1281,13 +1433,13 @@
     .btn-outcome.green {
       background: linear-gradient(135deg, #10b981, #047857);
       color: #ffffff;
-      box-shadow: 0 4px 14px rgba(16, 185, 129, 0.38);
+      box-shadow: 0 4px 14px rgba(16, 185, 129, 0.42);
     }
 
     .btn-outcome.red {
       background: linear-gradient(135deg, #ef4444, #991b1b);
       color: #ffffff;
-      box-shadow: 0 4px 14px rgba(239, 68, 68, 0.38);
+      box-shadow: 0 4px 14px rgba(239, 68, 68, 0.42);
     }
 
     .scoreboard-row {
@@ -1297,9 +1449,9 @@
       gap: 6px;
       font-size: 10.5px;
       font-weight: 800;
-      padding-top: 8px;
-      border-top: 1px solid rgba(255, 255, 255, 0.06);
-      color: #d4d4d8;
+      padding-top: 9px;
+      border-top: 1px solid rgba(253, 224, 71, 0.12);
+      color: #f4f4f5;
     }
 
     .score-tools {
@@ -1395,7 +1547,7 @@
 
           <div class="lobby-pills">
             <span class="lobby-pill">💎 MINES 5x5</span>
-            <span class="lobby-pill">🎲 BAC BO MULTI-PADRÃO</span>
+            <span class="lobby-pill">🎲 BAC BO BLACK VIP</span>
             <span class="lobby-pill">⚡ TEMPO REAL</span>
           </div>
 
@@ -1596,154 +1748,202 @@
         </div>
       </main>
 
-      <!-- 4. TELA DO BAC BO VIP -->
+      <!-- 4. TELA DO BAC BO VIP — BLACK & GOLD EDITION -->
       <section class="screen" id="screen-bacbo">
         <div class="top-bar">
           <div class="badge-online">
             <span class="dot-online"></span>
-            BAC BO VIP
+            BAC BO BLACK VIP
           </div>
           <div class="top-actions">
             <button class="btn-back" onclick="voltarLobby()">← INÍCIO</button>
           </div>
         </div>
 
-        <h1 class="luxury-title">Bac Bo VIP</h1>
+        <h1 class="luxury-title gold-edition">Bac Bo VIP</h1>
 
         <!-- VISÃO TRANCADA -->
-        <div class="bacbo-card" id="bacbo-locked-card">
-          <p class="luxury-sub">
-            Crie sua conta em <strong>Registre-se</strong> para liberar <strong>2 meses de acesso VIP</strong> via Pix ou entre com seu <strong>Login</strong>.
-          </p>
-
-          <div class="auth-tabs">
-            <button type="button" class="auth-tab active" id="tab-reg" onclick="alternarAbaBacBo('register')">Registre-se</button>
-            <button type="button" class="auth-tab" id="tab-log" onclick="alternarAbaBacBo('login')">Login</button>
-          </div>
-
-          <div id="bacbo-view-register" class="vip-form">
-            <div class="offer-banner">
-              <div class="offer-old">De R$ 297,90</div>
-              <div class="offer-new">Por apenas R$ 39,90</div>
-              <div class="offer-badge">Últimas oportunidades • 2 meses de acesso</div>
+        <div class="bacbo-royal-shell" id="bacbo-locked-shell">
+          <div class="bacbo-card" id="bacbo-locked-card">
+            <div class="royal-header-strip">
+              <span class="royal-edition-badge">👑 BLACK & GOLD EDITION</span>
+              <span class="royal-table-code">MESA AO VIVO</span>
             </div>
 
-            <input type="text" id="bb-reg-user" class="vip-input" placeholder="Crie seu login (ex: lucas77)" autocomplete="username" />
-            <input type="password" id="bb-reg-pass" class="vip-input" placeholder="Crie sua senha" autocomplete="new-password" />
-            <input type="email" id="bb-reg-email" class="vip-input" placeholder="Seu e-mail para o Pix" autocomplete="email" />
+            <p class="luxury-sub">
+              Crie sua conta em <strong>Registre-se</strong> para liberar <strong>2 meses de acesso VIP</strong> via Pix ou entre com seu <strong>Login</strong>.
+            </p>
 
-            <button type="button" class="btn-generate" onclick="registrarEGerarPixBacBo()">
-              REGISTRAR E GERAR PIX • R$ 39,90
-            </button>
+            <div class="auth-tabs">
+              <button type="button" class="auth-tab active" id="tab-reg" onclick="alternarAbaBacBo('register')">Registre-se</button>
+              <button type="button" class="auth-tab" id="tab-log" onclick="alternarAbaBacBo('login')">Login</button>
+            </div>
 
-            <div class="pix-panel" id="bb-pix-panel">
-              <div style="font-size:11px; font-weight:800; color:#fcd34d; text-align:center;">
-                Escaneie ou copie o Pix abaixo (liberação automática por 2 meses):
+            <div id="bacbo-view-register" class="vip-form">
+              <div class="offer-banner">
+                <div class="offer-old">De R$ 297,90</div>
+                <div class="offer-new">Por apenas R$ 39,90</div>
+                <div class="offer-badge">Últimas oportunidades • 2 meses de acesso</div>
               </div>
-              <img id="bb-pix-qr" class="pix-qr" alt="QR Code Pix" style="display:none;" />
-              <div id="bb-pix-code" class="pix-copy-box">Aguardando código Pix...</div>
-              <div class="mini-actions">
-                <button type="button" class="btn-mini" onclick="copiarPixBacBo()">Copiar Código Pix</button>
-                <button type="button" class="btn-mini highlight" onclick="verificarStatusPixBacBo(false)">Já Paguei • Liberar</button>
-              </div>
-            </div>
 
-            <div id="bb-reg-feedback" class="vip-feedback"></div>
-          </div>
+              <input type="text" id="bb-reg-user" class="vip-input" placeholder="Crie seu login (ex: lucas77)" autocomplete="username" />
+              <input type="password" id="bb-reg-pass" class="vip-input" placeholder="Crie sua senha" autocomplete="new-password" />
+              <input type="email" id="bb-reg-email" class="vip-input" placeholder="Seu e-mail para o Pix" autocomplete="email" />
 
-          <div id="bacbo-view-login" class="vip-form" style="display:none;">
-            <input type="text" id="bb-login-user" class="vip-input" placeholder="Digite seu login" autocomplete="username" />
-            <input type="password" id="bb-login-pass" class="vip-input" placeholder="Digite sua senha" autocomplete="current-password" />
-            <button type="button" class="btn-generate" onclick="fazerLoginBacBo()">
-              ENTRAR NO BAC BO VIP
-            </button>
-            <div id="bb-login-feedback" class="vip-feedback"></div>
-          </div>
-        </div>
+              <button type="button" class="btn-generate gold-btn" onclick="registrarEGerarPixBacBo()">
+                REGISTRAR E GERAR PIX • R$ 39,90
+              </button>
 
-        <!-- VISÃO DESBLOQUEADA -->
-        <div class="bacbo-card" id="bacbo-unlocked-card" style="display:none;">
-          <div class="plan-strip">
-            <span id="bb-plan-label">VIP Ativo</span>
-            <button type="button" class="btn-back" style="padding:4px 9px; font-size:10px;" onclick="sairContaBacBo()">Sair</button>
-          </div>
-
-          <div class="mark-options-hint">
-            <span class="down-arrows">↓</span>
-            <span>Marque as opções</span>
-            <span class="down-arrows">↓</span>
-          </div>
-
-          <div class="bacbo-colors-grid">
-            <button type="button" class="color-pick-btn player" onclick="registrarCorBacBo('B')">
-              <span class="color-pick-icon">🔵</span>
-              <span class="color-pick-name">AZUL</span>
-              <span class="color-pick-sub">Player</span>
-            </button>
-
-            <button type="button" class="color-pick-btn banker" onclick="registrarCorBacBo('R')">
-              <span class="color-pick-icon">🔴</span>
-              <span class="color-pick-name">VERMELHO</span>
-              <span class="color-pick-sub">Banker</span>
-            </button>
-
-            <button type="button" class="color-pick-btn tie" onclick="registrarCorBacBo('T')">
-              <span class="color-pick-icon">🟡</span>
-              <span class="color-pick-name">EMPATE</span>
-              <span class="color-pick-sub">Tie</span>
-            </button>
-          </div>
-
-          <div class="dist-bar-wrap">
-            <div class="dist-labels">
-              <span id="bb-dist-b">🔵 Azul: 0%</span>
-              <span id="bb-dist-t">🟡 Empate: 0%</span>
-              <span id="bb-dist-r">🔴 Vermelho: 0%</span>
-            </div>
-            <div class="dist-track">
-              <div class="dist-seg b" id="bb-seg-b" style="width:0%"></div>
-              <div class="dist-seg t" id="bb-seg-t" style="width:0%"></div>
-              <div class="dist-seg r" id="bb-seg-r" style="width:0%"></div>
-            </div>
-          </div>
-
-          <div class="bacbo-history-strip" id="bb-history-strip"></div>
-
-          <div class="next-entry-box">
-            <div class="next-entry-header">
-              <span>🎯 PRÓXIMO JOGO</span>
-              <div style="display:flex; align-items:center; gap:6px;">
-                <span class="motor-pill" id="bb-motor-tag">MOTOR PRONTO</span>
-                <span id="bb-confidence-tag">--%</span>
-              </div>
-            </div>
-
-            <div class="stake-pill" id="bb-stake-pill">💰 Gestão: Mão Fixa</div>
-
-            <div class="next-entry-row">
-              <div class="next-entry-call">
-                <div class="next-entry-target" id="bb-next-target">Marque as cores acima</div>
-                <div class="next-entry-reason" id="bb-next-reason">
-                  A cada cor marcada, o robô lê os últimos 10 padrões e libera a entrada.
+              <div class="pix-panel" id="bb-pix-panel">
+                <div style="font-size:11px; font-weight:800; color:#fcd34d; text-align:center;">
+                  Escaneie ou copie o Pix abaixo (liberação automática por 2 meses):
+                </div>
+                <img id="bb-pix-qr" class="pix-qr" alt="QR Code Pix" style="display:none;" />
+                <div id="bb-pix-code" class="pix-copy-box">Aguardando código Pix...</div>
+                <div class="mini-actions">
+                  <button type="button" class="btn-mini" onclick="copiarPixBacBo()">Copiar Código Pix</button>
+                  <button type="button" class="btn-mini highlight" onclick="verificarStatusPixBacBo(false)">Já Paguei • Liberar</button>
                 </div>
               </div>
 
-              <div class="result-side-btns">
-                <button type="button" class="btn-outcome green" onclick="marcarResultadoEntrada('GREEN')">
-                  GREEN ✅
-                </button>
-                <button type="button" class="btn-outcome red" onclick="marcarResultadoEntrada('RED')">
-                  RED ❌
-                </button>
+              <div id="bb-reg-feedback" class="vip-feedback"></div>
+            </div>
+
+            <div id="bacbo-view-login" class="vip-form" style="display:none;">
+              <input type="text" id="bb-login-user" class="vip-input" placeholder="Digite seu login" autocomplete="username" />
+              <input type="password" id="bb-login-pass" class="vip-input" placeholder="Digite sua senha" autocomplete="current-password" />
+              <button type="button" class="btn-generate gold-btn" onclick="fazerLoginBacBo()">
+                ENTRAR NO BAC BO VIP
+              </button>
+              <div id="bb-login-feedback" class="vip-feedback"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- VISÃO DESBLOQUEADA — PAINEL IMPERIAL -->
+        <div class="bacbo-royal-shell" id="bacbo-unlocked-shell" style="display:none;">
+          <div class="bacbo-card" id="bacbo-unlocked-card">
+            <div class="royal-header-strip">
+              <span class="royal-edition-badge">👑 SALA VIP IMPERIAL</span>
+              <span class="royal-table-code" id="bb-streak-badge">AGUARDANDO</span>
+            </div>
+
+            <div class="plan-strip">
+              <span id="bb-plan-label">VIP Ativo</span>
+              <button type="button" class="btn-back" style="padding:4px 9px; font-size:10px;" onclick="sairContaBacBo()">Sair</button>
+            </div>
+
+            <div class="mark-options-hint">
+              <span class="down-arrows">↓</span>
+              <span>Marque o resultado da rodada</span>
+              <span class="down-arrows">↓</span>
+            </div>
+
+            <!-- Botões com Dados 3D -->
+            <div class="bacbo-colors-grid">
+              <button type="button" class="color-pick-btn player" onclick="registrarCorBacBo('B')">
+                <svg class="dice-3d-icon" viewBox="0 0 64 64" fill="none">
+                  <rect x="8" y="8" width="48" height="48" rx="12" fill="#2563eb" stroke="#93c5fd" stroke-width="2.5"/>
+                  <rect x="11" y="11" width="42" height="20" rx="8" fill="#ffffff" fill-opacity="0.18"/>
+                  <circle cx="22" cy="22" r="4.2" fill="#ffffff"/>
+                  <circle cx="42" cy="22" r="4.2" fill="#ffffff"/>
+                  <circle cx="32" cy="32" r="4.2" fill="#ffffff"/>
+                  <circle cx="22" cy="42" r="4.2" fill="#ffffff"/>
+                  <circle cx="42" cy="42" r="4.2" fill="#ffffff"/>
+                </svg>
+                <span class="color-pick-name">AZUL</span>
+                <span class="color-pick-sub">Player</span>
+              </button>
+
+              <button type="button" class="color-pick-btn banker" onclick="registrarCorBacBo('R')">
+                <svg class="dice-3d-icon" viewBox="0 0 64 64" fill="none">
+                  <rect x="8" y="8" width="48" height="48" rx="12" fill="#dc2626" stroke="#fca5a5" stroke-width="2.5"/>
+                  <rect x="11" y="11" width="42" height="20" rx="8" fill="#ffffff" fill-opacity="0.18"/>
+                  <circle cx="22" cy="22" r="4.2" fill="#ffffff"/>
+                  <circle cx="42" cy="22" r="4.2" fill="#ffffff"/>
+                  <circle cx="22" cy="32" r="4.2" fill="#ffffff"/>
+                  <circle cx="42" cy="32" r="4.2" fill="#ffffff"/>
+                  <circle cx="22" cy="42" r="4.2" fill="#ffffff"/>
+                  <circle cx="42" cy="42" r="4.2" fill="#ffffff"/>
+                </svg>
+                <span class="color-pick-name">VERMELHO</span>
+                <span class="color-pick-sub">Banker</span>
+              </button>
+
+              <button type="button" class="color-pick-btn tie" onclick="registrarCorBacBo('T')">
+                <svg class="dice-3d-icon" viewBox="0 0 64 64" fill="none">
+                  <rect x="8" y="8" width="48" height="48" rx="12" fill="#eab308" stroke="#fef08a" stroke-width="2.5"/>
+                  <rect x="11" y="11" width="42" height="20" rx="8" fill="#ffffff" fill-opacity="0.28"/>
+                  <circle cx="32" cy="32" r="6" fill="#422006"/>
+                </svg>
+                <span class="color-pick-name">EMPATE</span>
+                <span class="color-pick-sub">Tie 88x</span>
+              </button>
+            </div>
+
+            <!-- Termômetro de Dominância -->
+            <div class="dist-bar-wrap">
+              <div class="dist-labels">
+                <span id="bb-dist-b">🔵 Azul: 0%</span>
+                <span id="bb-dist-t">🟡 Empate: 0%</span>
+                <span id="bb-dist-r">🔴 Vermelho: 0%</span>
+              </div>
+              <div class="dist-track">
+                <div class="dist-seg b" id="bb-seg-b" style="width:0%"></div>
+                <div class="dist-seg t" id="bb-seg-t" style="width:0%"></div>
+                <div class="dist-seg r" id="bb-seg-r" style="width:0%"></div>
               </div>
             </div>
 
-            <div class="scoreboard-row">
-              <span id="bb-scoreboard">0 ✅ • 0 ❌ (0%)</span>
-              <div class="score-tools">
-                <button type="button" class="btn-back" style="padding:4px 8px; font-size:10px;" id="bb-copy-btn" onclick="copiarCallBacBo()">Copiar</button>
-                <button type="button" class="btn-back" style="padding:4px 8px; font-size:10px;" onclick="desfazerUltimaCorBacBo()" title="Desfazer última cor">↩</button>
-                <button type="button" class="btn-back" style="padding:4px 9px; font-size:10px;" onclick="limparHistoricoBacBo()">Limpar</button>
+            <!-- Tabuleiro das 10 Últimas -->
+            <div class="bacbo-board-wrap">
+              <div class="bacbo-board-title">
+                <span>TABULEIRO (ÚLTIMAS 10)</span>
+                <span id="bb-round-counter">0/10</span>
+              </div>
+              <div class="bacbo-history-strip" id="bb-history-strip"></div>
+            </div>
+
+            <!-- Painel Imperial de Call -->
+            <div class="next-entry-box">
+              <div class="next-entry-header">
+                <span>🎯 PRÓXIMO JOGO</span>
+                <div style="display:flex; align-items:center; gap:6px;">
+                  <span class="motor-pill" id="bb-motor-tag">MOTOR PRONTO</span>
+                  <span id="bb-confidence-tag">--%</span>
+                </div>
+              </div>
+
+              <div class="stake-row">
+                <div class="stake-pill" id="bb-stake-pill">💰 Gestão: Mão Fixa</div>
+                <div class="pattern-pill" id="bb-pattern-pill">Leitura: Inicial</div>
+              </div>
+
+              <div class="next-entry-row">
+                <div class="next-entry-call">
+                  <div class="next-entry-target" id="bb-next-target">Marque as cores acima</div>
+                  <div class="next-entry-reason" id="bb-next-reason">
+                    A cada cor marcada, o robô lê os últimos 10 padrões e libera a entrada.
+                  </div>
+                </div>
+
+                <div class="result-side-btns">
+                  <button type="button" class="btn-outcome green" onclick="marcarResultadoEntrada('GREEN')">
+                    GREEN ✅
+                  </button>
+                  <button type="button" class="btn-outcome red" onclick="marcarResultadoEntrada('RED')">
+                    RED ❌
+                  </button>
+                </div>
+              </div>
+
+              <div class="scoreboard-row">
+                <span id="bb-scoreboard">0 ✅ • 0 ❌ (0%)</span>
+                <div class="score-tools">
+                  <button type="button" class="btn-back" style="padding:4px 8px; font-size:10px;" id="bb-copy-btn" onclick="copiarCallBacBo()">Copiar</button>
+                  <button type="button" class="btn-back" style="padding:4px 8px; font-size:10px;" onclick="desfazerUltimaCorBacBo()" title="Desfazer última cor">↩</button>
+                  <button type="button" class="btn-back" style="padding:4px 9px; font-size:10px;" onclick="limparHistoricoBacBo()">Limpar</button>
+                </div>
               </div>
             </div>
           </div>
@@ -1797,21 +1997,21 @@
       </div>
 
       <div class="bubble-item" id="bubble-4">
-        <a href="https://www.tiktok.com/@gelife77" target="_blank" rel="noopener noreferrer" class="bubble-btn">
+        <a href="https://www.tiktok.com/@gelife077" target="_blank" rel="noopener noreferrer" class="bubble-btn">
           <span class="bubble-orb">🎵</span>
           <span class="bubble-texts">
             <span class="bubble-title">🎵 TIKTOK</span>
-            <span class="bubble-sub">@gelife77</span>
+            <span class="bubble-sub">@gelife077</span>
           </span>
         </a>
       </div>
 
       <div class="bubble-item" id="bubble-5">
-        <a href="https://t.me/metodo777seven" target="_blank" rel="noopener noreferrer" class="bubble-btn">
+        <a href="https://t.me/metodo777seven" target="_blank" rel="noopener noreferrer" class="bubble-btn bubble-telegram">
           <span class="bubble-orb">✈️</span>
           <span class="bubble-texts">
-            <span class="bubble-title">5. TELEGRAM</span>
-            <span class="bubble-sub">Canal oficial</span>
+            <span class="bubble-title">5. TELEGRAM VIP</span>
+            <span class="bubble-sub hot">Sinais ao vivo — entre e forre 🔥</span>
           </span>
         </a>
       </div>
@@ -2195,8 +2395,8 @@
 
     function atualizarEstadoAcessoBacBo() {
       const session = getActiveSession();
-      const lockedCard = document.getElementById("bacbo-locked-card");
-      const unlockedCard = document.getElementById("bacbo-unlocked-card");
+      const lockedShell = document.getElementById("bacbo-locked-shell");
+      const unlockedShell = document.getElementById("bacbo-unlocked-shell");
       const planLabel = document.getElementById("bb-plan-label");
 
       const bubbleOrb = document.getElementById("bb-bubble-orb");
@@ -2204,8 +2404,8 @@
       const bubbleSub = document.getElementById("bb-bubble-sub");
 
       if (session) {
-        lockedCard.style.display = "none";
-        unlockedCard.style.display = "flex";
+        lockedShell.style.display = "none";
+        unlockedShell.style.display = "block";
 
         if (session.username === MASTER_USER) {
           planLabel.textContent = `Conta: ${session.username} • Acesso Ilimitado`;
@@ -2219,12 +2419,12 @@
           bubbleTag.textContent = "LIBERADO";
           bubbleTag.classList.add("unlocked");
         }
-        if (bubbleSub) bubbleSub.textContent = "Analisador 10 padrões ativo";
+        if (bubbleSub) bubbleSub.textContent = "Sala VIP Imperial ativa";
 
         renderizarBacBoPainel();
       } else {
-        lockedCard.style.display = "flex";
-        unlockedCard.style.display = "none";
+        lockedShell.style.display = "block";
+        unlockedShell.style.display = "none";
 
         if (bubbleOrb) bubbleOrb.textContent = "🔒";
         if (bubbleTag) {
@@ -2321,12 +2521,12 @@
     }
 
     function piscarCardBacBo(tipo) {
-      const card = document.getElementById("bacbo-unlocked-card");
-      if (!card) return;
-      card.classList.remove("flash-green", "flash-red");
-      void card.offsetWidth;
-      card.classList.add(tipo === "GREEN" ? "flash-green" : "flash-red");
-      setTimeout(() => card.classList.remove("flash-green", "flash-red"), 650);
+      const shell = document.getElementById("bacbo-unlocked-shell");
+      if (!shell) return;
+      shell.classList.remove("flash-green", "flash-red");
+      void shell.offsetWidth;
+      shell.classList.add(tipo === "GREEN" ? "flash-green" : "flash-red");
+      setTimeout(() => shell.classList.remove("flash-green", "flash-red"), 680);
     }
 
     function registrarCorBacBo(code) {
@@ -2427,6 +2627,8 @@
           targetClass: "",
           confidence: "--%",
           reason: "Marque as opções acima para gerar o próximo jogo.",
+          patternShort: "Inicial",
+          streakBadge: "AGUARDANDO",
           motor: "MOTOR PRONTO",
           stakeMode: "normal"
         };
@@ -2441,6 +2643,8 @@
           targetClass: "wait",
           confidence: "FILTRO",
           reason: "2 Empates seguidos — mesa instável, aguarde a próxima cor.",
+          patternShort: "Proteção Tie",
+          streakBadge: "2x EMPATE",
           motor: "PROTEÇÃO",
           stakeMode: "wait"
         };
@@ -2486,23 +2690,23 @@
       if (streak >= 4) {
         if (last === "B") { scoreR += 26; scoreB -= 15; }
         else { scoreB += 26; scoreR -= 15; }
-        patternName = `Quebra de Sequência (${streak}x)`;
+        patternName = `Quebra (${streak}x)`;
       } else if (isAlternating) {
         if (opp === "B") scoreB += 22;
         else scoreR += 22;
-        patternName = "Xadrez 1x1 Confirmado";
+        patternName = "Xadrez 1x1";
       } else if (isPair2x2) {
         if (opp === "B") scoreB += 20;
         else scoreR += 20;
-        patternName = "Padrão Espelho 2x2";
+        patternName = "Espelho 2x2";
       } else if (Math.abs(weightB - weightR) >= 5 && nonTie.length >= 5) {
         if (weightB > weightR) scoreB += 19;
         else scoreR += 19;
-        patternName = "Surf de Tendência";
+        patternName = "Surf Tendência";
       } else {
         if (last === "B") scoreB += 10;
         else scoreR += 10;
-        patternName = "Continuidade de Fluxo";
+        patternName = "Fluxo Direto";
       }
 
       let pick = scoreB >= scoreR ? "B" : "R";
@@ -2514,6 +2718,7 @@
       const isBlue = pick === "B";
       const confidence = Math.min(94, Math.max(64, Math.round(Math.abs(scoreB - scoreR) + 67)));
       const tieHint = tieGap >= 7 ? " • Cobrir Empate" : "";
+      const lastColorLabel = last === "B" ? "AZUL" : "VERMELHO";
 
       return {
         pick,
@@ -2521,6 +2726,8 @@
         targetClass: isBlue ? "blue" : "red",
         confidence: `${confidence}%`,
         reason: `${patternName} (${items.length}/10)${tieHint}`,
+        patternShort: patternName,
+        streakBadge: `${streak}x ${lastColorLabel}`,
         motor: "MULTI-PADRÃO",
         stakeMode: bbConsecutiveReds >= 1 ? "g1" : "normal"
       };
@@ -2559,6 +2766,8 @@
           targetClass: isBlue ? "blue" : "red",
           confidence: `${conf}%`,
           reason: data.pattern || fallbackSignal.reason,
+          patternShort: fallbackSignal.patternShort,
+          streakBadge: fallbackSignal.streakBadge,
           motor: "API PYTHON",
           stakeMode: fallbackSignal.stakeMode
         };
@@ -2574,6 +2783,8 @@
 
       document.getElementById("bb-confidence-tag").textContent = signal.confidence;
       document.getElementById("bb-motor-tag").textContent = signal.motor || "MOTOR PRONTO";
+      document.getElementById("bb-pattern-pill").textContent = `Leitura: ${signal.patternShort || "Ativa"}`;
+      document.getElementById("bb-streak-badge").textContent = signal.streakBadge || "MESA ATIVA";
 
       const stakeEl = document.getElementById("bb-stake-pill");
       if (signal.stakeMode === "wait") {
@@ -2606,11 +2817,14 @@
       const strip = document.getElementById("bb-history-strip");
       strip.innerHTML = "";
 
+      document.getElementById("bb-round-counter").textContent = `${snapshot.length}/10`;
+
       for (let i = 0; i < 10; i++) {
         const chip = document.createElement("div");
         const val = snapshot[i];
         if (val) {
-          chip.className = `bacbo-chip ${val}`;
+          const isLatest = i === snapshot.length - 1;
+          chip.className = `bacbo-chip ${val}${isLatest ? " latest" : ""}`;
           chip.textContent = val === "B" ? "AZU" : val === "R" ? "VER" : "EMP";
         } else {
           chip.className = "bacbo-chip";
