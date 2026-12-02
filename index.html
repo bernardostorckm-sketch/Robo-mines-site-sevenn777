@@ -64,7 +64,7 @@
       position: relative;
       z-index: 1;
       width: 100%;
-      max-width: 900px;
+      max-width: 920px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -85,14 +85,20 @@
       max-width: 440px;
       display: flex;
       flex-direction: column;
-      gap: 13px;
+      gap: 14px;
       flex-shrink: 0;
+      transition: max-width 0.3s ease;
+    }
+
+    /* Bac Bo mais largo e espaçoso */
+    .app-container.expanded-bacbo {
+      max-width: 540px;
     }
 
     .screen {
       display: none;
       flex-direction: column;
-      gap: 13px;
+      gap: 14px;
       animation: luxuryEntrance 0.38s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
@@ -158,11 +164,11 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      background: rgba(255, 255, 255, 0.035);
+      background: rgba(255, 255, 255, 0.045);
       border: none;
-      padding: 6px 12px;
+      padding: 7px 14px;
       border-radius: 999px;
-      font-size: 10px;
+      font-size: 10.5px;
       font-weight: 800;
       letter-spacing: 0.75px;
       color: #ff949a;
@@ -173,7 +179,7 @@
 
     .btn-back:hover {
       filter: brightness(1.22);
-      background: rgba(255, 255, 255, 0.07);
+      background: rgba(255, 255, 255, 0.08);
     }
 
     .btn-back:active {
@@ -194,6 +200,7 @@
     }
 
     .luxury-title.gold-edition {
+      font-size: 32px;
       background: linear-gradient(180deg, #fffbeb 0%, #fde047 42%, #d97706 82%, #78350f 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
@@ -202,7 +209,7 @@
 
     .luxury-sub {
       text-align: center;
-      font-size: 12.5px;
+      font-size: 13px;
       font-weight: 600;
       color: #d4d4d8;
       line-height: 1.55;
@@ -352,7 +359,7 @@
       position: relative;
       overflow: hidden;
       width: 100%;
-      padding: 15px 18px;
+      padding: 16px 18px;
       border: none;
       border-radius: 15px;
       background:
@@ -412,7 +419,7 @@
       transform: scale(0.98);
     }
 
-    /* Container das Bolhas */
+    /* Container das Bolhas (só aparece na tela inicial) */
     .bubbles-panel {
       display: none;
       flex-direction: column;
@@ -602,14 +609,12 @@
     .cover-showcase {
       display: flex;
       gap: 12px;
-      padding: 2px 0;
+      padding: 4px 0;
     }
 
     .cover-tile {
       width: 56px;
       height: 56px;
-      border: none;
-      cursor: pointer;
       border-radius: 12px;
       background: linear-gradient(155deg, #2c1217 0%, #14090b 55%, #080405 100%);
       display: flex;
@@ -620,12 +625,6 @@
         -6px -6px 10px rgba(0, 0, 0, 0.88),
         0 0 16px rgba(225, 29, 46, 0.3),
         inset 0 1px 0 rgba(255, 140, 148, 0.3);
-      transition: transform 0.16s ease, filter 0.16s ease;
-    }
-
-    .cover-tile:hover {
-      transform: translateY(-2px) scale(1.05);
-      filter: brightness(1.16);
     }
 
     .cover-tile svg {
@@ -860,58 +859,58 @@
     .icon-vip-diamond { width: 15px; height: 15px; flex-shrink: 0; }
     .icon-btn-diamond { width: 21px; height: 21px; flex-shrink: 0; }
 
-    /* ==================== BAC BO VIP — NOVO VISUAL BLACK & GOLD IMPERIAL ==================== */
+    /* ==================== BAC BO VIP — BLACK & GOLD IMPERIAL (AMPLIADO) ==================== */
     .bacbo-royal-shell {
       position: relative;
-      border-radius: 26px;
+      border-radius: 28px;
       padding: 1.5px;
-      background: linear-gradient(145deg, rgba(253, 224, 71, 0.55) 0%, rgba(220, 38, 38, 0.45) 48%, rgba(251, 191, 36, 0.2) 100%);
+      background: linear-gradient(145deg, rgba(253, 224, 71, 0.6) 0%, rgba(220, 38, 38, 0.48) 48%, rgba(251, 191, 36, 0.24) 100%);
       box-shadow:
-        0 26px 55px rgba(0, 0, 0, 0.92),
-        0 0 36px rgba(245, 158, 11, 0.16);
+        0 28px 60px rgba(0, 0, 0, 0.94),
+        0 0 40px rgba(245, 158, 11, 0.18);
       transition: box-shadow 0.35s ease, transform 0.25s ease;
     }
 
     .bacbo-royal-shell.flash-green {
       box-shadow:
-        0 26px 55px rgba(0, 0, 0, 0.92),
-        0 0 42px rgba(16, 185, 129, 0.55);
+        0 28px 60px rgba(0, 0, 0, 0.94),
+        0 0 46px rgba(16, 185, 129, 0.58);
     }
 
     .bacbo-royal-shell.flash-red {
       box-shadow:
-        0 26px 55px rgba(0, 0, 0, 0.92),
-        0 0 42px rgba(239, 68, 68, 0.55);
+        0 28px 60px rgba(0, 0, 0, 0.94),
+        0 0 46px rgba(239, 68, 68, 0.58);
     }
 
     .bacbo-card {
       background:
-        radial-gradient(circle at 50% -10%, rgba(245, 158, 11, 0.18) 0%, transparent 55%),
-        radial-gradient(circle at 85% 95%, rgba(190, 18, 60, 0.18) 0%, transparent 55%),
+        radial-gradient(circle at 50% -10%, rgba(245, 158, 11, 0.2) 0%, transparent 55%),
+        radial-gradient(circle at 85% 95%, rgba(190, 18, 60, 0.2) 0%, transparent 55%),
         linear-gradient(170deg, #120d0c 0%, #070506 58%, #040304 100%);
-      border-radius: 25px;
-      padding: 18px 16px;
+      border-radius: 27px;
+      padding: 24px 22px;
       display: flex;
       flex-direction: column;
-      gap: 13px;
+      gap: 16px;
     }
 
     .royal-header-strip {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
-      padding: 7px 11px;
-      border-radius: 13px;
-      background: linear-gradient(90deg, rgba(251, 191, 36, 0.12), rgba(220, 38, 38, 0.12));
-      box-shadow: inset 0 1px 0 rgba(253, 224, 71, 0.24);
+      gap: 10px;
+      padding: 9px 14px;
+      border-radius: 14px;
+      background: linear-gradient(90deg, rgba(251, 191, 36, 0.14), rgba(220, 38, 38, 0.14));
+      box-shadow: inset 0 1px 0 rgba(253, 224, 71, 0.26);
     }
 
     .royal-edition-badge {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      font-size: 10px;
+      gap: 7px;
+      font-size: 11px;
       font-weight: 900;
       letter-spacing: 0.95px;
       text-transform: uppercase;
@@ -919,22 +918,22 @@
     }
 
     .royal-table-code {
-      font-size: 9.5px;
+      font-size: 10px;
       font-weight: 800;
-      letter-spacing: 0.6px;
-      color: #d4d4d8;
-      background: rgba(0, 0, 0, 0.45);
-      padding: 3px 8px;
+      letter-spacing: 0.65px;
+      color: #e4e4e7;
+      background: rgba(0, 0, 0, 0.5);
+      padding: 4px 10px;
       border-radius: 999px;
     }
 
     .auth-tabs {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 8px;
+      gap: 10px;
       background: rgba(0, 0, 0, 0.55);
-      padding: 5px;
-      border-radius: 14px;
+      padding: 6px;
+      border-radius: 15px;
       box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
     }
 
@@ -942,10 +941,10 @@
       border: none;
       background: transparent;
       color: #a1a1aa;
-      font-size: 11.5px;
+      font-size: 12px;
       font-weight: 800;
-      padding: 10px 8px;
-      border-radius: 10px;
+      padding: 12px 10px;
+      border-radius: 11px;
       cursor: pointer;
       text-transform: uppercase;
       letter-spacing: 0.65px;
@@ -962,38 +961,38 @@
       position: relative;
       overflow: hidden;
       background:
-        radial-gradient(circle at 50% 0%, rgba(251, 191, 36, 0.26) 0%, transparent 70%),
-        linear-gradient(145deg, rgba(40, 22, 10, 0.9), rgba(24, 9, 12, 0.95));
-      border-radius: 16px;
-      padding: 14px 12px;
+        radial-gradient(circle at 50% 0%, rgba(251, 191, 36, 0.28) 0%, transparent 70%),
+        linear-gradient(145deg, rgba(40, 22, 10, 0.92), rgba(24, 9, 12, 0.96));
+      border-radius: 18px;
+      padding: 18px 14px;
       text-align: center;
-      box-shadow: inset 0 1px 0 rgba(253, 224, 71, 0.36);
+      box-shadow: inset 0 1px 0 rgba(253, 224, 71, 0.38);
     }
 
     .offer-old {
-      font-size: 12px;
+      font-size: 13px;
       color: #a1a1aa;
       text-decoration: line-through;
     }
 
     .offer-new {
-      font-size: 26px;
+      font-size: 29px;
       font-weight: 900;
       color: #fde047;
-      margin: 2px 0;
-      text-shadow: 0 0 18px rgba(251, 191, 36, 0.38);
+      margin: 4px 0;
+      text-shadow: 0 0 20px rgba(251, 191, 36, 0.42);
     }
 
     .offer-badge {
       display: inline-block;
-      margin-top: 4px;
-      font-size: 10px;
+      margin-top: 5px;
+      font-size: 10.5px;
       font-weight: 800;
       letter-spacing: 0.8px;
       text-transform: uppercase;
       background: linear-gradient(90deg, #b91c1c, #dc2626);
       color: #ffffff;
-      padding: 4px 11px;
+      padding: 5px 13px;
       border-radius: 999px;
       box-shadow: 0 4px 12px rgba(220, 38, 38, 0.35);
     }
@@ -1001,17 +1000,17 @@
     .vip-form {
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 12px;
     }
 
     .vip-input {
       width: 100%;
       border: none;
-      border-radius: 12px;
-      padding: 12px 14px;
-      background: rgba(255, 255, 255, 0.05);
+      border-radius: 13px;
+      padding: 14px 16px;
+      background: rgba(255, 255, 255, 0.055);
       color: #ffffff;
-      font-size: 13px;
+      font-size: 13.5px;
       outline: none;
       box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
     }
@@ -1023,44 +1022,44 @@
     .pix-panel {
       display: none;
       flex-direction: column;
-      gap: 10px;
+      gap: 12px;
       background: rgba(0, 0, 0, 0.55);
-      border-radius: 14px;
-      padding: 14px;
-      box-shadow: inset 0 1px 0 rgba(253, 224, 71, 0.22);
+      border-radius: 15px;
+      padding: 16px;
+      box-shadow: inset 0 1px 0 rgba(253, 224, 71, 0.24);
     }
 
     .pix-panel.active { display: flex; }
 
     .pix-qr {
-      width: 170px;
-      height: 170px;
+      width: 185px;
+      height: 185px;
       border-radius: 12px;
       background: #ffffff;
-      padding: 6px;
+      padding: 7px;
       margin: 0 auto;
     }
 
     .pix-copy-box {
       background: #09080a;
       color: #e4e4e7;
-      font-size: 11px;
-      padding: 10px;
-      border-radius: 10px;
+      font-size: 11.5px;
+      padding: 11px;
+      border-radius: 11px;
       word-break: break-all;
     }
 
     .mini-actions {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 8px;
+      gap: 10px;
     }
 
     .btn-mini {
       border: none;
-      border-radius: 10px;
-      padding: 10px 8px;
-      font-size: 11px;
+      border-radius: 11px;
+      padding: 11px 10px;
+      font-size: 11.5px;
       font-weight: 800;
       text-transform: uppercase;
       cursor: pointer;
@@ -1073,23 +1072,23 @@
     }
 
     .vip-feedback {
-      font-size: 11.5px;
+      font-size: 12px;
       font-weight: 600;
       color: #fcd34d;
       text-align: center;
-      line-height: 1.4;
+      line-height: 1.45;
     }
 
     .plan-strip {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 8px;
+      gap: 10px;
       background: linear-gradient(90deg, rgba(16, 185, 129, 0.16), rgba(251, 191, 36, 0.12));
       color: #6ee7b7;
-      padding: 8px 12px;
-      border-radius: 12px;
-      font-size: 11px;
+      padding: 10px 14px;
+      border-radius: 13px;
+      font-size: 11.5px;
       font-weight: 700;
       box-shadow: inset 0 1px 0 rgba(110, 231, 183, 0.24);
     }
@@ -1098,14 +1097,14 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
-      font-size: 10.5px;
+      gap: 9px;
+      font-size: 11px;
       font-weight: 900;
       letter-spacing: 1px;
       text-transform: uppercase;
       color: #fde047;
-      background: rgba(217, 119, 6, 0.2);
-      padding: 6px 14px;
+      background: rgba(217, 119, 6, 0.22);
+      padding: 8px 16px;
       border-radius: 999px;
       margin: 0 auto;
       box-shadow:
@@ -1116,29 +1115,29 @@
 
     .mark-options-hint .down-arrows {
       color: #fbbf24;
-      font-size: 12px;
+      font-size: 13px;
       letter-spacing: 1px;
     }
 
-    /* Botões de Dados 3D VIP */
+    /* Botões de Dados 3D VIP Maiores */
     .bacbo-colors-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
+      gap: 13px;
     }
 
     .color-pick-btn {
       position: relative;
       overflow: hidden;
       border: none;
-      border-radius: 16px;
-      padding: 13px 6px 11px;
+      border-radius: 18px;
+      padding: 17px 8px 14px;
       cursor: pointer;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 6px;
+      gap: 8px;
       color: #ffffff;
       transition: transform 0.16s ease, filter 0.16s ease, box-shadow 0.16s ease;
     }
@@ -1157,7 +1156,7 @@
         radial-gradient(circle at 50% 0%, rgba(96, 165, 250, 0.48) 0%, transparent 65%),
         linear-gradient(160deg, #1e3a8a 0%, #172554 62%, #0b132b 100%);
       box-shadow:
-        0 10px 22px rgba(29, 78, 216, 0.42),
+        0 12px 24px rgba(29, 78, 216, 0.44),
         inset 0 1px 0 rgba(191, 219, 254, 0.55);
     }
 
@@ -1166,7 +1165,7 @@
         radial-gradient(circle at 50% 0%, rgba(248, 113, 113, 0.48) 0%, transparent 65%),
         linear-gradient(160deg, #991b1b 0%, #450a0a 62%, #1f0505 100%);
       box-shadow:
-        0 10px 22px rgba(220, 38, 38, 0.42),
+        0 12px 24px rgba(220, 38, 38, 0.44),
         inset 0 1px 0 rgba(254, 202, 202, 0.55);
     }
 
@@ -1176,41 +1175,41 @@
         linear-gradient(160deg, #ca8a04 0%, #713f12 62%, #291805 100%);
       color: #fef9c3;
       box-shadow:
-        0 10px 22px rgba(234, 179, 8, 0.36),
+        0 12px 24px rgba(234, 179, 8, 0.38),
         inset 0 1px 0 rgba(254, 249, 195, 0.68);
     }
 
     .dice-3d-icon {
-      width: 34px;
-      height: 34px;
-      filter: drop-shadow(0 5px 8px rgba(0, 0, 0, 0.65));
+      width: 42px;
+      height: 42px;
+      filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.68));
     }
 
-    .color-pick-name { font-size: 11px; font-weight: 900; letter-spacing: 0.6px; text-transform: uppercase; }
-    .color-pick-sub { font-size: 9.5px; font-weight: 700; opacity: 0.85; }
+    .color-pick-name { font-size: 12px; font-weight: 900; letter-spacing: 0.65px; text-transform: uppercase; }
+    .color-pick-sub { font-size: 10px; font-weight: 700; opacity: 0.88; }
 
     /* Barra de Distribuição Luxo */
     .dist-bar-wrap {
       display: flex;
       flex-direction: column;
-      gap: 6px;
-      background: rgba(255, 255, 255, 0.02);
-      padding: 9px 11px;
-      border-radius: 12px;
+      gap: 7px;
+      background: rgba(255, 255, 255, 0.025);
+      padding: 12px 14px;
+      border-radius: 14px;
       box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
     }
 
     .dist-labels {
       display: flex;
       justify-content: space-between;
-      font-size: 10px;
+      font-size: 11px;
       font-weight: 800;
       color: #d4d4d8;
     }
 
     .dist-track {
       width: 100%;
-      height: 7px;
+      height: 8px;
       border-radius: 999px;
       background: rgba(255, 255, 255, 0.06);
       overflow: hidden;
@@ -1226,38 +1225,38 @@
     .bacbo-board-wrap {
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 8px;
     }
 
     .bacbo-board-title {
       display: flex;
       justify-content: space-between;
-      font-size: 9.5px;
+      font-size: 10px;
       font-weight: 800;
-      letter-spacing: 0.8px;
+      letter-spacing: 0.85px;
       text-transform: uppercase;
       color: #a1a1aa;
-      padding: 0 2px;
+      padding: 0 3px;
     }
 
     .bacbo-history-strip {
       display: grid;
       grid-template-columns: repeat(10, 1fr);
-      gap: 5px;
+      gap: 7px;
       background: rgba(0, 0, 0, 0.45);
-      padding: 7px;
-      border-radius: 13px;
+      padding: 10px;
+      border-radius: 15px;
       box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
     }
 
     .bacbo-chip {
       aspect-ratio: 1 / 1;
-      border-radius: 9px;
-      background: rgba(255, 255, 255, 0.035);
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.04);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 9.5px;
+      font-size: 10.5px;
       font-weight: 900;
       color: #52525b;
       box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
@@ -1286,7 +1285,7 @@
     }
 
     .bacbo-chip.latest {
-      outline: 1.5px solid #fde047;
+      outline: 2px solid #fde047;
       transform: scale(1.08);
     }
 
@@ -1300,23 +1299,23 @@
       position: relative;
       overflow: hidden;
       background:
-        radial-gradient(circle at 15% 15%, rgba(251, 191, 36, 0.14) 0%, transparent 55%),
+        radial-gradient(circle at 15% 15%, rgba(251, 191, 36, 0.16) 0%, transparent 55%),
         linear-gradient(155deg, rgba(28, 16, 14, 0.98), rgba(9, 6, 7, 0.99));
-      border-radius: 18px;
-      padding: 15px 14px;
+      border-radius: 20px;
+      padding: 18px 16px;
       display: flex;
       flex-direction: column;
-      gap: 11px;
+      gap: 13px;
       box-shadow:
-        inset 0 1px 0 rgba(253, 224, 71, 0.34),
-        0 14px 28px rgba(0, 0, 0, 0.75);
+        inset 0 1px 0 rgba(253, 224, 71, 0.36),
+        0 14px 30px rgba(0, 0, 0, 0.78);
     }
 
     .next-entry-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 10px;
+      font-size: 11px;
       font-weight: 900;
       letter-spacing: 0.85px;
       text-transform: uppercase;
@@ -1325,8 +1324,8 @@
     }
 
     .motor-pill {
-      font-size: 9px;
-      padding: 2px 8px;
+      font-size: 9.5px;
+      padding: 3px 9px;
       border-radius: 999px;
       background: rgba(16, 185, 129, 0.2);
       color: #6ee7b7;
@@ -1336,7 +1335,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 6px;
+      gap: 8px;
       flex-wrap: wrap;
     }
 
@@ -1344,9 +1343,9 @@
       display: inline-flex;
       align-items: center;
       gap: 5px;
-      font-size: 10px;
+      font-size: 10.5px;
       font-weight: 800;
-      padding: 4px 10px;
+      padding: 5px 11px;
       border-radius: 999px;
       background: rgba(251, 191, 36, 0.16);
       color: #fde047;
@@ -1364,9 +1363,9 @@
     }
 
     .pattern-pill {
-      font-size: 9.5px;
+      font-size: 10px;
       font-weight: 800;
-      padding: 4px 9px;
+      padding: 5px 10px;
       border-radius: 999px;
       background: rgba(255, 255, 255, 0.05);
       color: #fda4af;
@@ -1376,18 +1375,18 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 12px;
     }
 
     .next-entry-call {
       flex: 1;
       display: flex;
       flex-direction: column;
-      gap: 5px;
+      gap: 6px;
     }
 
     .next-entry-target {
-      font-size: 15.5px;
+      font-size: 17px;
       font-weight: 900;
       letter-spacing: 0.35px;
       color: #ffffff;
@@ -1398,23 +1397,23 @@
     .next-entry-target.wait { color: #fde047; }
 
     .next-entry-reason {
-      font-size: 11px;
+      font-size: 11.5px;
       color: #d4d4d8;
-      line-height: 1.4;
+      line-height: 1.45;
     }
 
     .result-side-btns {
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 8px;
       flex-shrink: 0;
     }
 
     .btn-outcome {
       border: none;
-      border-radius: 11px;
-      padding: 9px 12px;
-      font-size: 11px;
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 11.5px;
       font-weight: 900;
       letter-spacing: 0.55px;
       cursor: pointer;
@@ -1446,10 +1445,10 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 6px;
-      font-size: 10.5px;
+      gap: 8px;
+      font-size: 11px;
       font-weight: 800;
-      padding-top: 9px;
+      padding-top: 10px;
       border-top: 1px solid rgba(253, 224, 71, 0.12);
       color: #f4f4f5;
     }
@@ -1457,7 +1456,7 @@
     .score-tools {
       display: flex;
       align-items: center;
-      gap: 5px;
+      gap: 6px;
     }
   </style>
 </head>
@@ -1503,7 +1502,7 @@
   </svg>
 
   <div class="stage-wrapper" id="stage-wrapper">
-    <div class="app-container">
+    <div class="app-container" id="app-container">
 
       <!-- 1. TELA INICIAL DE LUXO -->
       <section class="screen active" id="screen-lobby">
@@ -1612,39 +1611,33 @@
             Painel de sinais com scan 5x5 animado, seleção de minas e temporizador de entrada.
           </p>
 
-          <div class="diamonds-trigger-area">
-            <div class="click-hint">
-              CLIQUE AQUI <span class="arrow-down">↓</span>
+          <div class="cover-showcase">
+            <div class="cover-tile">
+              <svg viewBox="0 0 64 64" fill="none">
+                <path d="M16 10H48L59 25L32 55L5 25L16 10Z" fill="url(#signalGemCenter)"/>
+                <path d="M16 10H48L42 25H22L16 10Z" fill="url(#signalGemTop)"/>
+                <path d="M5 25H22L32 55L5 25Z" fill="url(#signalGemLeft)"/>
+                <path d="M59 25H42L32 55L59 25Z" fill="url(#signalGemRight)"/>
+                <path d="M22 25H42L32 55L22 25Z" fill="#7dd3fc" fill-opacity="0.28"/>
+              </svg>
             </div>
-
-            <div class="cover-showcase">
-              <button type="button" class="cover-tile" onclick="revelarBolhasAoClicar()" aria-label="Abrir alternativas">
-                <svg viewBox="0 0 64 64" fill="none">
-                  <path d="M16 10H48L59 25L32 55L5 25L16 10Z" fill="url(#signalGemCenter)"/>
-                  <path d="M16 10H48L42 25H22L16 10Z" fill="url(#signalGemTop)"/>
-                  <path d="M5 25H22L32 55L5 25Z" fill="url(#signalGemLeft)"/>
-                  <path d="M59 25H42L32 55L59 25Z" fill="url(#signalGemRight)"/>
-                  <path d="M22 25H42L32 55L22 25Z" fill="#7dd3fc" fill-opacity="0.28"/>
-                </svg>
-              </button>
-              <button type="button" class="cover-tile" onclick="revelarBolhasAoClicar()" aria-label="Abrir alternativas">
-                <svg viewBox="0 0 64 64" fill="none">
-                  <path d="M16 10H48L59 25L32 55L5 25L16 10Z" fill="url(#signalGemCenter)"/>
-                  <path d="M16 10H48L42 25H22L16 10Z" fill="url(#signalGemTop)"/>
-                  <path d="M5 25H22L32 55L5 25Z" fill="url(#signalGemLeft)"/>
-                  <path d="M59 25H42L32 55L59 25Z" fill="url(#signalGemRight)"/>
-                  <path d="M22 25H42L32 55L22 25Z" fill="#7dd3fc" fill-opacity="0.28"/>
-                </svg>
-              </button>
-              <button type="button" class="cover-tile" onclick="revelarBolhasAoClicar()" aria-label="Abrir alternativas">
-                <svg viewBox="0 0 64 64" fill="none">
-                  <path d="M16 10H48L59 25L32 55L5 25L16 10Z" fill="url(#signalGemCenter)"/>
-                  <path d="M16 10H48L42 25H22L16 10Z" fill="url(#signalGemTop)"/>
-                  <path d="M5 25H22L32 55L5 25Z" fill="url(#signalGemLeft)"/>
-                  <path d="M59 25H42L32 55L59 25Z" fill="url(#signalGemRight)"/>
-                  <path d="M22 25H42L32 55L22 25Z" fill="#7dd3fc" fill-opacity="0.28"/>
-                </svg>
-              </button>
+            <div class="cover-tile">
+              <svg viewBox="0 0 64 64" fill="none">
+                <path d="M16 10H48L59 25L32 55L5 25L16 10Z" fill="url(#signalGemCenter)"/>
+                <path d="M16 10H48L42 25H22L16 10Z" fill="url(#signalGemTop)"/>
+                <path d="M5 25H22L32 55L5 25Z" fill="url(#signalGemLeft)"/>
+                <path d="M59 25H42L32 55L59 25Z" fill="url(#signalGemRight)"/>
+                <path d="M22 25H42L32 55L22 25Z" fill="#7dd3fc" fill-opacity="0.28"/>
+              </svg>
+            </div>
+            <div class="cover-tile">
+              <svg viewBox="0 0 64 64" fill="none">
+                <path d="M16 10H48L59 25L32 55L5 25L16 10Z" fill="url(#signalGemCenter)"/>
+                <path d="M16 10H48L42 25H22L16 10Z" fill="url(#signalGemTop)"/>
+                <path d="M5 25H22L32 55L5 25Z" fill="url(#signalGemLeft)"/>
+                <path d="M59 25H42L32 55L59 25Z" fill="url(#signalGemRight)"/>
+                <path d="M22 25H42L32 55L22 25Z" fill="#7dd3fc" fill-opacity="0.28"/>
+              </svg>
             </div>
           </div>
 
@@ -1674,16 +1667,7 @@
             SISTEMA ONLINE
           </div>
           <div class="top-actions">
-            <button class="btn-back" onclick="abrirCapaMines()">← CAPA</button>
-            <div class="badge-vip">
-              METODO VIP
-              <svg class="icon-vip-diamond" viewBox="0 0 64 64" fill="none">
-                <path d="M16 10H48L59 25L32 55L5 25L16 10Z" fill="url(#signalGemCenter)"/>
-                <path d="M16 10H48L42 25H22L16 10Z" fill="url(#signalGemTop)"/>
-                <path d="M5 25H22L32 55L5 25Z" fill="url(#signalGemLeft)"/>
-                <path d="M59 25H42L32 55L59 25Z" fill="url(#signalGemRight)"/>
-              </svg>
-            </div>
+            <button class="btn-back" onclick="voltarLobby()">← INÍCIO</button>
           </div>
         </div>
 
@@ -1748,7 +1732,7 @@
         </div>
       </main>
 
-      <!-- 4. TELA DO BAC BO VIP — BLACK & GOLD EDITION -->
+      <!-- 4. TELA DO BAC BO VIP — BLACK & GOLD EDITION (MAIOR E MAIS ESPAÇOSA) -->
       <section class="screen" id="screen-bacbo">
         <div class="top-bar">
           <div class="badge-online">
@@ -1795,7 +1779,7 @@
               </button>
 
               <div class="pix-panel" id="bb-pix-panel">
-                <div style="font-size:11px; font-weight:800; color:#fcd34d; text-align:center;">
+                <div style="font-size:11.5px; font-weight:800; color:#fcd34d; text-align:center;">
                   Escaneie ou copie o Pix abaixo (liberação automática por 2 meses):
                 </div>
                 <img id="bb-pix-qr" class="pix-qr" alt="QR Code Pix" style="display:none;" />
@@ -1820,7 +1804,7 @@
           </div>
         </div>
 
-        <!-- VISÃO DESBLOQUEADA — PAINEL IMPERIAL -->
+        <!-- VISÃO DESBLOQUEADA — PAINEL IMPERIAL AMPLIADO -->
         <div class="bacbo-royal-shell" id="bacbo-unlocked-shell" style="display:none;">
           <div class="bacbo-card" id="bacbo-unlocked-card">
             <div class="royal-header-strip">
@@ -1830,7 +1814,7 @@
 
             <div class="plan-strip">
               <span id="bb-plan-label">VIP Ativo</span>
-              <button type="button" class="btn-back" style="padding:4px 9px; font-size:10px;" onclick="sairContaBacBo()">Sair</button>
+              <button type="button" class="btn-back" style="padding:5px 11px; font-size:10px;" onclick="sairContaBacBo()">Sair</button>
             </div>
 
             <div class="mark-options-hint">
@@ -1940,9 +1924,9 @@
               <div class="scoreboard-row">
                 <span id="bb-scoreboard">0 ✅ • 0 ❌ (0%)</span>
                 <div class="score-tools">
-                  <button type="button" class="btn-back" style="padding:4px 8px; font-size:10px;" id="bb-copy-btn" onclick="copiarCallBacBo()">Copiar</button>
-                  <button type="button" class="btn-back" style="padding:4px 8px; font-size:10px;" onclick="desfazerUltimaCorBacBo()" title="Desfazer última cor">↩</button>
-                  <button type="button" class="btn-back" style="padding:4px 9px; font-size:10px;" onclick="limparHistoricoBacBo()">Limpar</button>
+                  <button type="button" class="btn-back" style="padding:5px 10px; font-size:10px;" id="bb-copy-btn" onclick="copiarCallBacBo()">Copiar</button>
+                  <button type="button" class="btn-back" style="padding:5px 10px; font-size:10px;" onclick="desfazerUltimaCorBacBo()" title="Desfazer última cor">↩</button>
+                  <button type="button" class="btn-back" style="padding:5px 11px; font-size:10px;" onclick="limparHistoricoBacBo()">Limpar</button>
                 </div>
               </div>
             </div>
@@ -1952,7 +1936,7 @@
 
     </div>
 
-    <!-- BOLHAS LATERAIS -->
+    <!-- BOLHAS LATERAIS (Exibidas apenas na tela inicial) -->
     <aside class="bubbles-panel" id="bubbles-panel" aria-label="Alternativas">
       <div class="bubbles-header">✦ ALTERNATIVAS</div>
 
@@ -2054,6 +2038,7 @@
     })();
 
     const stageWrapperEl = document.getElementById('stage-wrapper');
+    const appContainerEl = document.getElementById('app-container');
     const bubblesPanelEl = document.getElementById('bubbles-panel');
 
     const screenLobbyEl = document.getElementById('screen-lobby');
@@ -2090,6 +2075,11 @@
       }
     }
 
+    function ocultarAlternativas() {
+      stageWrapperEl.classList.remove('with-bubbles');
+      bubblesPanelEl.classList.remove('visible');
+    }
+
     function revelarBolhasAoClicar() {
       vibrarTatil(22);
       stageWrapperEl.classList.add('with-bubbles');
@@ -2109,6 +2099,7 @@
       screenCoverEl.classList.remove('active');
       screenMinesEl.classList.remove('active');
       screenBacBoEl.classList.remove('active');
+      appContainerEl.classList.remove('expanded-bacbo');
     }
 
     function voltarLobby() {
@@ -2117,18 +2108,22 @@
     }
 
     function abrirCapaMines() {
+      ocultarAlternativas();
       esconderTodasTelas();
       screenCoverEl.classList.add('active');
     }
 
     function abrirSinalMines() {
+      ocultarAlternativas();
       esconderTodasTelas();
       screenMinesEl.classList.add('active');
       gerarNovoSinal();
     }
 
     function abrirBacBoVip() {
+      ocultarAlternativas();
       esconderTodasTelas();
+      appContainerEl.classList.add('expanded-bacbo');
       screenBacBoEl.classList.add('active');
       atualizarEstadoAcessoBacBo();
     }
