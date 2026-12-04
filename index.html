@@ -90,7 +90,7 @@
       transition: max-width 0.3s ease;
     }
 
-    /* Bac Bo e Admin mais largos e espaçosos */
+    /* Baccarat e Admin mais largos e espaçosos */
     .app-container.expanded-bacbo {
       max-width: 580px;
     }
@@ -877,7 +877,7 @@
     .icon-vip-diamond { width: 15px; height: 15px; flex-shrink: 0; }
     .icon-btn-diamond { width: 21px; height: 21px; flex-shrink: 0; }
 
-    /* ==================== BAC BO VIP — BLACK & GOLD IMPERIAL (AMPLIADO) ==================== */
+    /* ==================== BACCARAT VIP — BLACK & GOLD IMPERIAL (AMPLIADO) ==================== */
     .bacbo-royal-shell {
       position: relative;
       border-radius: 28px;
@@ -1137,7 +1137,7 @@
       letter-spacing: 1px;
     }
 
-    /* Botões de Dados 3D VIP Maiores */
+    /* Botões de Cartas 3D VIP Maiores */
     .bacbo-colors-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -1197,6 +1197,12 @@
         inset 0 1px 0 rgba(254, 249, 195, 0.68);
     }
 
+    .color-pick-btn.selected-side {
+      outline: 2.5px solid #fde047;
+      transform: translateY(-2px) scale(1.03);
+      filter: brightness(1.18);
+    }
+
     .dice-3d-icon {
       width: 42px;
       height: 42px;
@@ -1205,6 +1211,144 @@
 
     .color-pick-name { font-size: 12px; font-weight: 900; letter-spacing: 0.65px; text-transform: uppercase; }
     .color-pick-sub { font-size: 10px; font-weight: 700; opacity: 0.88; }
+
+    /* Seletor de Cartas do Baccarat */
+    .baccarat-card-entry {
+      display: none;
+      flex-direction: column;
+      gap: 11px;
+      background:
+        radial-gradient(circle at 50% 0%, rgba(253, 224, 71, 0.14) 0%, transparent 65%),
+        rgba(0, 0, 0, 0.65);
+      border-radius: 18px;
+      padding: 14px;
+      box-shadow:
+        inset 0 1px 0 rgba(253, 224, 71, 0.34),
+        0 12px 26px rgba(0, 0, 0, 0.72);
+      animation: luxuryEntrance 0.25s ease;
+    }
+
+    .baccarat-card-entry.active {
+      display: flex;
+    }
+
+    .card-entry-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      color: #fde047;
+    }
+
+    .card-entry-hands {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    @media (min-width: 520px) {
+      .card-entry-hands {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .hand-box {
+      border-radius: 14px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .hand-box.player-hand {
+      background: linear-gradient(160deg, rgba(30, 58, 138, 0.35), rgba(11, 19, 43, 0.75));
+      box-shadow: inset 0 1px 0 rgba(147, 197, 253, 0.32);
+    }
+
+    .hand-box.banker-hand {
+      background: linear-gradient(160deg, rgba(153, 27, 27, 0.35), rgba(31, 5, 5, 0.75));
+      box-shadow: inset 0 1px 0 rgba(252, 165, 165, 0.32);
+    }
+
+    .hand-box-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: 0.5px;
+    }
+
+    .hand-box.player-hand .hand-box-header { color: #93c5fd; }
+    .hand-box.banker-hand .hand-box-header { color: #fca5a5; }
+
+    .hand-points-badge {
+      background: rgba(0, 0, 0, 0.55);
+      color: #fde047;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 10.5px;
+      font-weight: 900;
+    }
+
+    .card-selects-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+
+    .card-slot-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .card-slot-label {
+      font-size: 9px;
+      font-weight: 800;
+      color: #a1a1aa;
+      text-align: center;
+      text-transform: uppercase;
+    }
+
+    .card-select {
+      width: 100%;
+      border: none;
+      border-radius: 9px;
+      padding: 8px 4px;
+      background: #0c0a0d;
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 900;
+      text-align: center;
+      outline: none;
+      cursor: pointer;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    }
+
+    .card-select:focus {
+      box-shadow: 0 0 0 1.5px #fde047;
+    }
+
+    .card-entry-rule-hint {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #d4d4d8;
+      background: rgba(255, 255, 255, 0.04);
+      padding: 7px 10px;
+      border-radius: 10px;
+      text-align: center;
+    }
+
+    .card-entry-actions {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 8px;
+    }
 
     /* Barra de Distribuição Luxo */
     .dist-bar-wrap {
@@ -1272,13 +1416,21 @@
       border-radius: 10px;
       background: rgba(255, 255, 255, 0.04);
       display: flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
-      font-size: 10.5px;
+      font-size: 9.5px;
       font-weight: 900;
+      line-height: 1.05;
       color: #52525b;
       box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
       transition: transform 0.2s ease;
+    }
+
+    .bacbo-chip .chip-pts {
+      font-size: 8px;
+      opacity: 0.9;
+      font-weight: 800;
     }
 
     .bacbo-chip.B {
@@ -1477,7 +1629,7 @@
       gap: 6px;
     }
 
-    /* ==================== CARDS INFORMATIVOS NO BAC BO ==================== */
+    /* ==================== CARDS INFORMATIVOS NO BACCARAT ==================== */
     .bacbo-info-grid {
       display: grid;
       grid-template-columns: 1fr;
@@ -1778,7 +1930,7 @@
 
           <div class="lobby-pills">
             <span class="lobby-pill">💎 MINES 5x5</span>
-            <span class="lobby-pill">🎲 BAC BO BLACK VIP</span>
+            <span class="lobby-pill">🃏 BACCARAT BLACK VIP</span>
             <span class="lobby-pill">⚡ TEMPO REAL</span>
           </div>
 
@@ -1966,12 +2118,12 @@
         </div>
       </main>
 
-      <!-- 4. TELA DO BAC BO VIP — BLACK & GOLD EDITION (MAIOR E MAIS ESPAÇOSA) -->
+      <!-- 4. TELA DO BACCARAT VIP — BLACK & GOLD EDITION (MAIOR E MAIS ESPAÇOSA) -->
       <section class="screen" id="screen-bacbo">
         <div class="top-bar">
           <div class="badge-online">
             <span class="dot-online"></span>
-            BAC BO BLACK VIP
+            BACCARAT BLACK VIP
           </div>
           <div class="top-actions">
             <button type="button" class="btn-admin-pill" onclick="abrirPainelAdmin()">🛡️ ADMIN</button>
@@ -1979,7 +2131,7 @@
           </div>
         </div>
 
-        <h1 class="luxury-title gold-edition">Bac Bo VIP</h1>
+        <h1 class="luxury-title gold-edition">Baccarat VIP</h1>
 
         <!-- VISÃO TRANCADA -->
         <div class="bacbo-royal-shell" id="bacbo-locked-shell">
@@ -2032,7 +2184,7 @@
               <input type="text" id="bb-login-user" class="vip-input" placeholder="Digite seu login" autocomplete="username" />
               <input type="password" id="bb-login-pass" class="vip-input" placeholder="Digite sua senha" autocomplete="current-password" />
               <button type="button" class="btn-generate gold-btn" onclick="fazerLoginBacBo()">
-                ENTRAR NO BAC BO VIP
+                ENTRAR NO BACCARAT VIP
               </button>
               <div id="bb-login-feedback" class="vip-feedback"></div>
             </div>
@@ -2054,50 +2206,114 @@
 
             <div class="mark-options-hint">
               <span class="down-arrows">↓</span>
-              <span>Marque o resultado da rodada</span>
+              <span>Clique no vencedor e informe as cartas</span>
               <span class="down-arrows">↓</span>
             </div>
 
-            <!-- Botões com Dados 3D -->
+            <!-- Botões de Resultado do Baccarat (Cartas) -->
             <div class="bacbo-colors-grid">
-              <button type="button" class="color-pick-btn player" onclick="registrarCorBacBo('B')">
+              <button type="button" class="color-pick-btn player" id="btn-side-B" onclick="abrirEntradaCartasBaccarat('B')">
                 <svg class="dice-3d-icon" viewBox="0 0 64 64" fill="none">
-                  <rect x="8" y="8" width="48" height="48" rx="12" fill="#2563eb" stroke="#93c5fd" stroke-width="2.5"/>
-                  <rect x="11" y="11" width="42" height="20" rx="8" fill="#ffffff" fill-opacity="0.18"/>
-                  <circle cx="22" cy="22" r="4.2" fill="#ffffff"/>
-                  <circle cx="42" cy="22" r="4.2" fill="#ffffff"/>
-                  <circle cx="32" cy="32" r="4.2" fill="#ffffff"/>
-                  <circle cx="22" cy="42" r="4.2" fill="#ffffff"/>
-                  <circle cx="42" cy="42" r="4.2" fill="#ffffff"/>
+                  <rect x="12" y="6" width="40" height="52" rx="8" fill="#2563eb" stroke="#93c5fd" stroke-width="2.5"/>
+                  <rect x="15" y="9" width="34" height="22" rx="6" fill="#ffffff" fill-opacity="0.18"/>
+                  <path d="M32 22L40 32L32 42L24 32L32 22Z" fill="#ffffff"/>
+                  <text x="19" y="19" fill="#ffffff" font-size="9" font-weight="900">P</text>
+                  <text x="39" y="52" fill="#ffffff" font-size="9" font-weight="900">P</text>
                 </svg>
                 <span class="color-pick-name">AZUL</span>
-                <span class="color-pick-sub">Player</span>
+                <span class="color-pick-sub">Player (1:1)</span>
               </button>
 
-              <button type="button" class="color-pick-btn banker" onclick="registrarCorBacBo('R')">
+              <button type="button" class="color-pick-btn banker" id="btn-side-R" onclick="abrirEntradaCartasBaccarat('R')">
                 <svg class="dice-3d-icon" viewBox="0 0 64 64" fill="none">
-                  <rect x="8" y="8" width="48" height="48" rx="12" fill="#dc2626" stroke="#fca5a5" stroke-width="2.5"/>
-                  <rect x="11" y="11" width="42" height="20" rx="8" fill="#ffffff" fill-opacity="0.18"/>
-                  <circle cx="22" cy="22" r="4.2" fill="#ffffff"/>
-                  <circle cx="42" cy="22" r="4.2" fill="#ffffff"/>
-                  <circle cx="22" cy="32" r="4.2" fill="#ffffff"/>
-                  <circle cx="42" cy="32" r="4.2" fill="#ffffff"/>
-                  <circle cx="22" cy="42" r="4.2" fill="#ffffff"/>
-                  <circle cx="42" cy="42" r="4.2" fill="#ffffff"/>
+                  <rect x="12" y="6" width="40" height="52" rx="8" fill="#dc2626" stroke="#fca5a5" stroke-width="2.5"/>
+                  <rect x="15" y="9" width="34" height="22" rx="6" fill="#ffffff" fill-opacity="0.18"/>
+                  <path d="M32 21C29 17 22 18 22 25C22 31 32 40 32 40C32 40 42 31 42 25C42 18 35 17 32 21Z" fill="#ffffff"/>
+                  <text x="19" y="19" fill="#ffffff" font-size="9" font-weight="900">B</text>
+                  <text x="39" y="52" fill="#ffffff" font-size="9" font-weight="900">B</text>
                 </svg>
                 <span class="color-pick-name">VERMELHO</span>
-                <span class="color-pick-sub">Banker</span>
+                <span class="color-pick-sub">Banker (0.95:1)</span>
               </button>
 
-              <button type="button" class="color-pick-btn tie" onclick="registrarCorBacBo('T')">
+              <button type="button" class="color-pick-btn tie" id="btn-side-T" onclick="abrirEntradaCartasBaccarat('T')">
                 <svg class="dice-3d-icon" viewBox="0 0 64 64" fill="none">
-                  <rect x="8" y="8" width="48" height="48" rx="12" fill="#eab308" stroke="#fef08a" stroke-width="2.5"/>
-                  <rect x="11" y="11" width="42" height="20" rx="8" fill="#ffffff" fill-opacity="0.28"/>
-                  <circle cx="32" cy="32" r="6" fill="#422006"/>
+                  <rect x="12" y="6" width="40" height="52" rx="8" fill="#eab308" stroke="#fef08a" stroke-width="2.5"/>
+                  <rect x="15" y="9" width="34" height="22" rx="6" fill="#ffffff" fill-opacity="0.28"/>
+                  <circle cx="32" cy="32" r="8" fill="#422006"/>
+                  <text x="19" y="19" fill="#422006" font-size="9" font-weight="900">T</text>
+                  <text x="39" y="52" fill="#422006" font-size="9" font-weight="900">T</text>
                 </svg>
                 <span class="color-pick-name">EMPATE</span>
-                <span class="color-pick-sub">Tie 88x</span>
+                <span class="color-pick-sub">Tie (8:1)</span>
               </button>
+            </div>
+
+            <!-- Painel de Seleção das Cartas da Rodada (Azul, Vermelho ou Tie) -->
+            <div class="baccarat-card-entry" id="baccarat-card-entry">
+              <div class="card-entry-top">
+                <span id="card-entry-title">🃏 CARTAS DA RODADA</span>
+                <button type="button" class="btn-back" style="padding:4px 9px; font-size:10px;" onclick="fecharEntradaCartasBaccarat()">✕ Fechar</button>
+              </div>
+
+              <div class="card-entry-hands">
+                <!-- Mão do Azul (Player) -->
+                <div class="hand-box player-hand">
+                  <div class="hand-box-header">
+                    <span>🔵 CARTAS AZUL (PLAYER)</span>
+                    <span class="hand-points-badge" id="player-pts-badge">0 PTS</span>
+                  </div>
+                  <div class="card-selects-row">
+                    <div class="card-slot-wrap">
+                      <span class="card-slot-label">1ª Carta</span>
+                      <select id="p-card-1" class="card-select" onchange="atualizarPreviewCartasBaccarat()"></select>
+                    </div>
+                    <div class="card-slot-wrap">
+                      <span class="card-slot-label">2ª Carta</span>
+                      <select id="p-card-2" class="card-select" onchange="atualizarPreviewCartasBaccarat()"></select>
+                    </div>
+                    <div class="card-slot-wrap">
+                      <span class="card-slot-label">3ª (Opc)</span>
+                      <select id="p-card-3" class="card-select" onchange="atualizarPreviewCartasBaccarat()"></select>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Mão do Vermelho (Banker) -->
+                <div class="hand-box banker-hand">
+                  <div class="hand-box-header">
+                    <span>🔴 CARTAS VERMELHO (BANKER)</span>
+                    <span class="hand-points-badge" id="banker-pts-badge">0 PTS</span>
+                  </div>
+                  <div class="card-selects-row">
+                    <div class="card-slot-wrap">
+                      <span class="card-slot-label">1ª Carta</span>
+                      <select id="b-card-1" class="card-select" onchange="atualizarPreviewCartasBaccarat()"></select>
+                    </div>
+                    <div class="card-slot-wrap">
+                      <span class="card-slot-label">2ª Carta</span>
+                      <select id="b-card-2" class="card-select" onchange="atualizarPreviewCartasBaccarat()"></select>
+                    </div>
+                    <div class="card-slot-wrap">
+                      <span class="card-slot-label">3ª (Opc)</span>
+                      <select id="b-card-3" class="card-select" onchange="atualizarPreviewCartasBaccarat()"></select>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="card-entry-rule-hint" id="card-entry-rule-hint">
+                Regra Baccarat: A=1 | 2-9=Nominal | 10/J/Q/K=0 (vale o último dígito da soma)
+              </div>
+
+              <div class="card-entry-actions">
+                <button type="button" class="btn-generate gold-btn" style="padding:12px 14px; font-size:12px;" onclick="confirmarCartasBaccarat()">
+                  CONFIRMAR CARTAS E GERAR PRÓXIMO SINAL
+                </button>
+                <button type="button" class="btn-mini" style="padding:0 12px;" onclick="registrarSemCartasBaccarat()" title="Registrar apenas o vencedor sem informar cartas">
+                  Só Cor
+                </button>
+              </div>
             </div>
 
             <!-- Termômetro de Dominância -->
@@ -2117,7 +2333,7 @@
             <!-- Tabuleiro das 10 Últimas -->
             <div class="bacbo-board-wrap">
               <div class="bacbo-board-title">
-                <span>TABULEIRO (ÚLTIMAS 10)</span>
+                <span>TABULEIRO BACCARAT (ÚLTIMAS 10)</span>
                 <span id="bb-round-counter">0/10</span>
               </div>
               <div class="bacbo-history-strip" id="bb-history-strip"></div>
@@ -2128,7 +2344,7 @@
               <div class="next-entry-header">
                 <span>🎯 PRÓXIMO JOGO</span>
                 <div style="display:flex; align-items:center; gap:6px;">
-                  <span class="motor-pill" id="bb-motor-tag">MOTOR PRONTO</span>
+                  <span class="motor-pill" id="bb-motor-tag">MOTOR BACCARAT IA</span>
                   <span id="bb-confidence-tag">--%</span>
                 </div>
               </div>
@@ -2140,9 +2356,9 @@
 
               <div class="next-entry-row">
                 <div class="next-entry-call">
-                  <div class="next-entry-target" id="bb-next-target">Marque as cores acima</div>
+                  <div class="next-entry-target" id="bb-next-target">Marque o vencedor e as cartas acima</div>
                   <div class="next-entry-reason" id="bb-next-reason">
-                    A cada cor marcada, o robô lê os últimos 10 padrões e libera a entrada.
+                    Clique em Azul, Vermelho ou Empate, selecione as cartas e o algoritmo IA calcula a próxima entrada.
                   </div>
                 </div>
 
@@ -2160,7 +2376,7 @@
                 <span id="bb-scoreboard">0 ✅ • 0 ❌ (0%)</span>
                 <div class="score-tools">
                   <button type="button" class="btn-back" style="padding:5px 10px; font-size:10px;" id="bb-copy-btn" onclick="copiarCallBacBo()">Copiar</button>
-                  <button type="button" class="btn-back" style="padding:5px 10px; font-size:10px;" onclick="desfazerUltimaCorBacBo()" title="Desfazer última cor">↩</button>
+                  <button type="button" class="btn-back" style="padding:5px 10px; font-size:10px;" onclick="desfazerUltimaCorBacBo()" title="Desfazer última rodada">↩</button>
                   <button type="button" class="btn-back" style="padding:5px 11px; font-size:10px;" onclick="limparHistoricoBacBo()">Limpar</button>
                 </div>
               </div>
@@ -2171,12 +2387,12 @@
               <!-- Canto Esquerdo: Método do Desenvolvedor -->
               <div class="info-corner-card method-card">
                 <div class="info-corner-title">
-                  <span>👨‍💻 MÉTODO DO DESENVOLVEDOR</span>
+                  <span>👨‍💻 MÉTODO DO DESENVOLVEDOR (BACCARAT)</span>
                 </div>
                 <ul class="method-steps">
-                  <li><strong>1️⃣</strong> Preencha as <strong>10 últimas casas</strong> no tabuleiro.</li>
-                  <li><strong>2️⃣</strong> <strong>Aguarde 1 rodada</strong> finalizar e registre ela no bot.</li>
-                  <li><strong>3️⃣</strong> <strong>Regra de ouro:</strong> Sempre jogue uma rodada e deixe a próxima passar. ⏭️</li>
+                  <li><strong>1️⃣</strong> Clique no vencedor (<strong>Azul, Vermelho ou Tie</strong>) e informe as <strong>cartas</strong> da mesa.</li>
+                  <li><strong>2️⃣</strong> Preencha as últimas rodadas para a IA ler o <strong>fluxo do sabot e cartas altas/baixas</strong>.</li>
+                  <li><strong>3️⃣</strong> <strong>Regra de ouro:</strong> Respeite o filtro de Tie e nunca entre fora da gestão. ⏭️</li>
                 </ul>
               </div>
 
@@ -2263,7 +2479,7 @@
             </div>
 
             <div class="admin-metric-box">
-              <span class="admin-metric-label">🎲 Cliques Bac Bo</span>
+              <span class="admin-metric-label">🃏 Cliques Baccarat</span>
               <span class="admin-metric-val" id="adm-bacbo-clicks">0</span>
               <span class="admin-metric-sub" id="adm-bb-winrate">Winrate: 0%</span>
             </div>
@@ -2342,7 +2558,7 @@
           <span class="bubble-orb" id="bb-bubble-orb">🔒</span>
           <span class="bubble-texts">
             <span class="bubble-title">
-              2. BAC BO VIP
+              2. BACCARAT VIP
               <span class="bubble-vip-tag" id="bb-bubble-tag">VIP</span>
             </span>
             <span class="bubble-sub" id="bb-bubble-sub">De R$ 297,90 por R$ 39,90</span>
@@ -2549,9 +2765,9 @@
         `• Pessoas / Visitas no site: ${stats.siteVisits} (Hoje: ${stats.todayVisits})`,
         `• Cliques na Plataforma: ${stats.platformClicks}`,
         `• Usuários VIP cadastrados: ${usersArr.length} | Sessão ativa: ${session ? session.username : "Nenhuma"}`,
-        `• Interações — Mines: ${stats.minesClicks} | Bac Bo: ${stats.bacboClicks} | Telegram: ${stats.telegramClicks}`,
+        `• Interações — Mines: ${stats.minesClicks} | Baccarat: ${stats.bacboClicks} | Telegram: ${stats.telegramClicks}`,
         `• Redes — Insta: ${stats.instagramClicks} | TikTok: ${stats.tiktokClicks} | Total cliques: ${totalCliques}`,
-        `• Placar Bac Bo: ${bbScore.greens} GREEN / ${bbScore.reds} RED (${winRate}%)`
+        `• Placar Baccarat: ${bbScore.greens} GREEN / ${bbScore.reds} RED (${winRate}%)`
       ].join("\n");
     }
 
@@ -2894,15 +3110,31 @@
       setTimeout(() => { btn.textContent = 'Copiar'; }, 1600);
     }
 
-    /* ==================== LÓGICA DO BAC BO VIP ==================== */
+    /* ==================== LÓGICA DO BACCARAT VIP (PUNTO BANCO OFICIAL + IA) ==================== */
     const BB_USERS_KEY = "sevenn_bb_users_v3";
     const BB_SESSION_KEY = "sevenn_bb_session_v3";
-    const BB_HISTORY_KEY = "sevenn_bb_history_v3";
-    const BB_SCORE_KEY = "sevenn_bb_score_v3";
+    const BB_HISTORY_KEY = "sevenn_baccarat_history_v1";
+    const BB_SCORE_KEY = "sevenn_baccarat_score_v1";
     const TWO_MONTHS_MS = 60 * 24 * 60 * 60 * 1000;
 
     const MASTER_USER = "admin";
     const MASTER_PASS = "sevenn77";
+
+    const BACCARAT_CARDS = [
+      { label: "A", val: 1 },
+      { label: "2", val: 2 },
+      { label: "3", val: 3 },
+      { label: "4", val: 4 },
+      { label: "5", val: 5 },
+      { label: "6", val: 6 },
+      { label: "7", val: 7 },
+      { label: "8", val: 8 },
+      { label: "9", val: 9 },
+      { label: "10", val: 0 },
+      { label: "J", val: 0 },
+      { label: "Q", val: 0 },
+      { label: "K", val: 0 }
+    ];
 
     let bbPendingUser = null;
     let bbCurrentPaymentId = null;
@@ -2913,6 +3145,183 @@
     let bbCycleOffset = 0;
     let bbConsecutiveReds = 0;
     let bbRenderSeq = 0;
+    let pendingBaccaratSide = null;
+
+    function inicializarSeletoresCartasBaccarat() {
+      const ids = ["p-card-1", "p-card-2", "p-card-3", "b-card-1", "b-card-2", "b-card-3"];
+      ids.forEach(id => {
+        const sel = document.getElementById(id);
+        if (!sel) return;
+        const isOptional = id.endsWith("-3");
+        let opts = isOptional ? `<option value="">--</option>` : `<option value="">Carta</option>`;
+        BACCARAT_CARDS.forEach(c => {
+          opts += `<option value="${c.label}">${c.label} (${c.val})</option>`;
+        });
+        sel.innerHTML = opts;
+      });
+    }
+
+    function getValorCartaBaccarat(label) {
+      if (!label) return null;
+      const found = BACCARAT_CARDS.find(c => c.label === label);
+      return found ? found.val : 0;
+    }
+
+    function calcularMaoBaccarat(c1, c2, c3) {
+      const v1 = getValorCartaBaccarat(c1);
+      const v2 = getValorCartaBaccarat(c2);
+      const v3 = getValorCartaBaccarat(c3);
+      const cartas = [c1, c2, c3].filter(Boolean);
+      const soma = (v1 || 0) + (v2 || 0) + (v3 || 0);
+      const pontos = soma % 10;
+      const isNatural = cartas.length === 2 && (pontos === 8 || pontos === 9);
+      return { cartas, pontos, isNatural };
+    }
+
+    function verificarTerceiraCartaBanker(bInicial, p3Val) {
+      if (bInicial <= 2) return true;
+      if (bInicial === 3) return p3Val !== 8;
+      if (bInicial === 4) return p3Val >= 2 && p3Val <= 7;
+      if (bInicial === 5) return p3Val >= 4 && p3Val <= 7;
+      if (bInicial === 6) return p3Val === 6 || p3Val === 7;
+      return false;
+    }
+
+    function abrirEntradaCartasBaccarat(side) {
+      vibrarTatil(15);
+      pendingBaccaratSide = side;
+
+      ["B", "R", "T"].forEach(s => {
+        const btn = document.getElementById(`btn-side-${s}`);
+        if (btn) btn.classList.toggle("selected-side", s === side);
+      });
+
+      const titleMap = {
+        B: "🔵 AZUL (PLAYER) GANHOU — INFORME AS CARTAS",
+        R: "🔴 VERMELHO (BANKER) GANHOU — INFORME AS CARTAS",
+        T: "🟡 EMPATE (TIE) — INFORME AS CARTAS"
+      };
+      document.getElementById("card-entry-title").textContent = titleMap[side] || "🃏 CARTAS DA RODADA";
+
+      ["p-card-1", "p-card-2", "p-card-3", "b-card-1", "b-card-2", "b-card-3"].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.value = "";
+      });
+
+      atualizarPreviewCartasBaccarat();
+      document.getElementById("baccarat-card-entry").classList.add("active");
+    }
+
+    function fecharEntradaCartasBaccarat() {
+      pendingBaccaratSide = null;
+      ["B", "R", "T"].forEach(s => {
+        const btn = document.getElementById(`btn-side-${s}`);
+        if (btn) btn.classList.remove("selected-side");
+      });
+      document.getElementById("baccarat-card-entry").classList.remove("active");
+    }
+
+    function atualizarPreviewCartasBaccarat() {
+      const p1 = document.getElementById("p-card-1").value;
+      const p2 = document.getElementById("p-card-2").value;
+      const p3 = document.getElementById("p-card-3").value;
+      const b1 = document.getElementById("b-card-1").value;
+      const b2 = document.getElementById("b-card-2").value;
+      const b3 = document.getElementById("b-card-3").value;
+
+      const pHand = calcularMaoBaccarat(p1, p2, p3);
+      const bHand = calcularMaoBaccarat(b1, b2, b3);
+
+      document.getElementById("player-pts-badge").textContent =
+        `${pHand.pontos} PTS${pHand.isNatural ? " • NAT" : ""}`;
+      document.getElementById("banker-pts-badge").textContent =
+        `${bHand.pontos} PTS${bHand.isNatural ? " • NAT" : ""}`;
+
+      const hintEl = document.getElementById("card-entry-rule-hint");
+      if (p1 && p2 && b1 && b2) {
+        const pInit = ((getValorCartaBaccarat(p1) || 0) + (getValorCartaBaccarat(p2) || 0)) % 10;
+        const bInit = ((getValorCartaBaccarat(b1) || 0) + (getValorCartaBaccarat(b2) || 0)) % 10;
+
+        if (pInit >= 8 || bInit >= 8) {
+          hintEl.textContent = `✨ Natural (${Math.max(pInit, bInit)})! Ninguém compra 3ª carta. Placar: Azul ${pHand.pontos} x ${bHand.pontos} Vermelho.`;
+        } else if (!p3 && pInit <= 5) {
+          hintEl.textContent = `📌 Regra Punto Banco: Azul tem ${pInit} (0–5) e deve comprar 3ª carta.`;
+        } else if (!b3) {
+          const p3Val = getValorCartaBaccarat(p3);
+          const bCompra = p3Val === null ? bInit <= 5 : verificarTerceiraCartaBanker(bInit, p3Val);
+          hintEl.textContent = bCompra
+            ? `📌 Regra Punto Banco: Vermelho (${bInit}) compra 3ª carta neste cenário.`
+            : `✅ Placar da mão: Azul ${pHand.pontos} x ${bHand.pontos} Vermelho.`;
+        } else {
+          hintEl.textContent = `✅ Placar final: Azul ${pHand.pontos} x ${bHand.pontos} Vermelho.`;
+        }
+      } else {
+        hintEl.textContent = "Selecione ao menos as 2 cartas iniciais do Azul e do Vermelho (ou clique em 'Só Cor').";
+      }
+    }
+
+    function confirmarCartasBaccarat() {
+      if (!pendingBaccaratSide) return;
+
+      const p1 = document.getElementById("p-card-1").value;
+      const p2 = document.getElementById("p-card-2").value;
+      const p3 = document.getElementById("p-card-3").value;
+      const b1 = document.getElementById("b-card-1").value;
+      const b2 = document.getElementById("b-card-2").value;
+      const b3 = document.getElementById("b-card-3").value;
+
+      if (!p1 || !p2 || !b1 || !b2) {
+        document.getElementById("card-entry-rule-hint").textContent =
+          "⚠️ Selecione as 2 primeiras cartas do Azul e do Vermelho (ou use 'Só Cor').";
+        return;
+      }
+
+      const pHand = calcularMaoBaccarat(p1, p2, p3);
+      const bHand = calcularMaoBaccarat(b1, b2, b3);
+
+      let realWinner = pendingBaccaratSide;
+      if (pHand.pontos > bHand.pontos) realWinner = "B";
+      else if (bHand.pontos > pHand.pontos) realWinner = "R";
+      else realWinner = "T";
+
+      const allCards = [...pHand.cartas, ...bHand.cartas];
+      const roundObj = {
+        side: realWinner,
+        pCards: pHand.cartas,
+        bCards: bHand.cartas,
+        pPts: pHand.pontos,
+        bPts: bHand.pontos,
+        isNatural: pHand.isNatural || bHand.isNatural,
+        allCards
+      };
+
+      fecharEntradaCartasBaccarat();
+      registrarRodadaBaccarat(roundObj);
+    }
+
+    function registrarSemCartasBaccarat() {
+      if (!pendingBaccaratSide) return;
+      const side = pendingBaccaratSide;
+      fecharEntradaCartasBaccarat();
+      registrarRodadaBaccarat({
+        side,
+        pCards: [],
+        bCards: [],
+        pPts: null,
+        bPts: null,
+        isNatural: false,
+        allCards: []
+      });
+    }
+
+    function normalizarHistoricoBaccarat(list) {
+      return (list || []).map(item => {
+        if (typeof item === "string") {
+          return { side: item, pCards: [], bCards: [], pPts: null, bPts: null, isNatural: false, allCards: [] };
+        }
+        return item;
+      });
+    }
 
     function getUsersDB() {
       return JSON.parse(localStorage.getItem(BB_USERS_KEY) || "{}");
@@ -3026,12 +3435,12 @@
           planLabel.textContent = `Conta: ${session.username} • Válido até ${validDate}`;
         }
 
-        if (bubbleOrb) bubbleOrb.textContent = "🎲";
+        if (bubbleOrb) bubbleOrb.textContent = "🃏";
         if (bubbleTag) {
           bubbleTag.textContent = "LIBERADO";
           bubbleTag.classList.add("unlocked");
         }
-        if (bubbleSub) bubbleSub.textContent = "Sala VIP Imperial ativa";
+        if (bubbleSub) bubbleSub.textContent = "Sala VIP Baccarat ativa";
 
         renderizarBacBoPainel();
       } else {
@@ -3141,15 +3550,20 @@
       setTimeout(() => shell.classList.remove("flash-green", "flash-red"), 680);
     }
 
-    function registrarCorBacBo(code) {
-      vibrarTatil(14);
-      bbHistory.push(code);
+    function registrarRodadaBaccarat(roundObj) {
+      vibrarTatil(16);
+      bbHistory = normalizarHistoricoBaccarat(bbHistory);
+      bbHistory.push(roundObj);
       if (bbHistory.length > 10) {
         bbHistory = bbHistory.slice(bbHistory.length - 10);
       }
       bbCycleOffset = 0;
       localStorage.setItem(BB_HISTORY_KEY, JSON.stringify(bbHistory));
       renderizarBacBoPainel();
+    }
+
+    function registrarCorBacBo(code) {
+      abrirEntradaCartasBaccarat(code);
     }
 
     function desfazerUltimaCorBacBo() {
@@ -3165,18 +3579,36 @@
       vibrarTatil(outcome === "GREEN" ? 24 : 35);
       piscarCardBacBo(outcome);
 
+      bbHistory = normalizarHistoricoBaccarat(bbHistory);
+
       if (outcome === "GREEN") {
         bbScore.greens++;
         bbConsecutiveReds = 0;
         if (bbLastSuggestedColor) {
-          bbHistory.push(bbLastSuggestedColor);
+          bbHistory.push({
+            side: bbLastSuggestedColor,
+            pCards: [],
+            bCards: [],
+            pPts: null,
+            bPts: null,
+            isNatural: false,
+            allCards: []
+          });
         }
       } else {
         bbScore.reds++;
         bbConsecutiveReds++;
         if (bbLastSuggestedColor) {
           const inverted = bbLastSuggestedColor === "B" ? "R" : "B";
-          bbHistory.push(inverted);
+          bbHistory.push({
+            side: inverted,
+            pCards: [],
+            bCards: [],
+            pPts: null,
+            bPts: null,
+            isNatural: false,
+            allCards: []
+          });
         }
         bbCycleOffset++;
       }
@@ -3196,6 +3628,7 @@
       bbScore = { greens: 0, reds: 0 };
       bbCycleOffset = 0;
       bbConsecutiveReds = 0;
+      fecharEntradaCartasBaccarat();
       localStorage.removeItem(BB_HISTORY_KEY);
       localStorage.removeItem(BB_SCORE_KEY);
       renderizarBacBoPainel();
@@ -3206,16 +3639,16 @@
       const alvo = document.getElementById("bb-next-target").textContent;
       const motivo = document.getElementById("bb-next-reason").textContent;
       const placar = document.getElementById("bb-scoreboard").textContent;
-      const texto = `🎲 METODO SEVENN — BAC BO VIP\n${alvo}\n📊 Leitura: ${motivo}\n🏆 Placar: ${placar}`;
+      const texto = `🃏 METODO SEVENN — BACCARAT VIP\n${alvo}\n📊 Leitura IA: ${motivo}\n🏆 Placar: ${placar}`;
       navigator.clipboard.writeText(texto);
       btn.textContent = "OK!";
       setTimeout(() => { btn.textContent = "Copiar"; }, 1400);
     }
 
-    function atualizarDistribuicaoBacBo(items) {
-      const total = items.length;
-      const b = items.filter(x => x === "B").length;
-      const r = items.filter(x => x === "R").length;
+    function atualizarDistribuicaoBacBo(rounds) {
+      const total = rounds.length;
+      const b = rounds.filter(x => x.side === "B").length;
+      const r = rounds.filter(x => x.side === "R").length;
 
       const pctB = total ? Math.round((b / total) * 100) : 0;
       const pctR = total ? Math.round((r / total) * 100) : 0;
@@ -3230,21 +3663,47 @@
       document.getElementById("bb-seg-r").style.width = `${pctR}%`;
     }
 
-    function calcularProximaEntradaBacBo(items) {
-      if (items.length === 0) {
+    function analisarCartasSabotBaccarat(rounds) {
+      const cartasVistas = rounds.flatMap(r => r.allCards || []);
+      if (cartasVistas.length === 0) {
+        return { biasSide: null, boost: 0, note: "" };
+      }
+
+      let altasZero = 0; // 10, J, Q, K, 9
+      let baixas = 0;    // A, 2, 3, 4
+
+      cartasVistas.forEach(c => {
+        if (["10", "J", "Q", "K", "9"].includes(c)) altasZero++;
+        else if (["A", "2", "3", "4"].includes(c)) baixas++;
+      });
+
+      if (baixas - altasZero >= 3) {
+        return { biasSide: "R", boost: 9, note: `Sabot: -${baixas} baixas (Favorece Banker)` };
+      }
+      if (altasZero - baixas >= 4) {
+        return { biasSide: "B", boost: 8, note: `Sabot: -${altasZero} figuras/9 (Favorece Player)` };
+      }
+      return { biasSide: null, boost: 0, note: `Cartas lidas: ${cartasVistas.length}` };
+    }
+
+    function calcularProximaEntradaBacBo(rounds) {
+      if (rounds.length === 0) {
         bbLastSuggestedColor = null;
         return {
           pick: null,
-          targetText: "Aguardando cores da mesa",
+          targetText: "Aguardando cartas da mesa",
           targetClass: "",
           confidence: "--%",
-          reason: "Marque as opções acima para gerar o próximo jogo.",
+          reason: "Clique em Azul, Vermelho ou Empate acima, informe as cartas e libere o próximo sinal IA.",
           patternShort: "Inicial",
           streakBadge: "AGUARDANDO",
-          motor: "MOTOR PRONTO",
+          motor: "BACCARAT IA",
           stakeMode: "normal"
         };
       }
+
+      const items = rounds.map(r => r.side);
+      const lastRound = rounds[rounds.length - 1];
 
       const lastTwoTies = items.length >= 2 && items[items.length - 1] === "T" && items[items.length - 2] === "T";
       if (lastTwoTies) {
@@ -3254,16 +3713,16 @@
           targetText: "⏸ AGUARDAR 1 RODADA",
           targetClass: "wait",
           confidence: "FILTRO",
-          reason: "2 Empates seguidos — mesa instável, aguarde a próxima cor.",
+          reason: "2 Empates seguidos no sabot — aguarde a próxima mão para confirmar tendência.",
           patternShort: "Proteção Tie",
           streakBadge: "2x EMPATE",
-          motor: "PROTEÇÃO",
+          motor: "FILTRO TIE",
           stakeMode: "wait"
         };
       }
 
       const nonTie = items.filter(x => x !== "T");
-      const last = nonTie[nonTie.length - 1] || "B";
+      const last = nonTie[nonTie.length - 1] || "R";
       const opp = last === "B" ? "R" : "B";
 
       let streak = 0;
@@ -3295,31 +3754,43 @@
         tail4[2] === tail4[3] &&
         tail4[1] !== tail4[2];
 
-      let scoreB = 50;
-      let scoreR = 50;
-      let patternName = "Fluxo Curto";
+      let scoreB = 49.3;
+      let scoreR = 50.7;
+      let patternName = "Fluxo Baccarat";
 
-      if (streak >= 4) {
-        if (last === "B") { scoreR += 26; scoreB -= 15; }
-        else { scoreB += 26; scoreR -= 15; }
-        patternName = `Quebra (${streak}x)`;
+      if (streak >= 5) {
+        if (last === "B") { scoreR += 25; scoreB -= 14; }
+        else { scoreB += 24; scoreR -= 14; }
+        patternName = `Quebra Dragon (${streak}x)`;
+      } else if (streak >= 3 && streak <= 4) {
+        if (last === "B") scoreB += 18;
+        else scoreR += 19;
+        patternName = `Surf Dragon (${streak}x)`;
       } else if (isAlternating) {
         if (opp === "B") scoreB += 22;
         else scoreR += 22;
-        patternName = "Xadrez 1x1";
+        patternName = "Chop / Xadrez 1x1";
       } else if (isPair2x2) {
         if (opp === "B") scoreB += 20;
         else scoreR += 20;
         patternName = "Espelho 2x2";
       } else if (Math.abs(weightB - weightR) >= 5 && nonTie.length >= 5) {
         if (weightB > weightR) scoreB += 19;
-        else scoreR += 19;
-        patternName = "Surf Tendência";
+        else scoreR += 20;
+        patternName = "Dominância Sabot";
+      } else if (lastRound.isNatural) {
+        if (last === "B") scoreB += 14;
+        else scoreR += 15;
+        patternName = "Pós-Natural (8/9)";
       } else {
-        if (last === "B") scoreB += 10;
-        else scoreR += 10;
-        patternName = "Fluxo Direto";
+        if (last === "B") scoreB += 11;
+        else scoreR += 12;
+        patternName = "Leitura Direta";
       }
+
+      const cardAnalysis = analisarCartasSabotBaccarat(rounds);
+      if (cardAnalysis.biasSide === "B") scoreB += cardAnalysis.boost;
+      if (cardAnalysis.biasSide === "R") scoreR += cardAnalysis.boost;
 
       let pick = scoreB >= scoreR ? "B" : "R";
       if (bbCycleOffset % 2 === 1) {
@@ -3328,8 +3799,9 @@
 
       bbLastSuggestedColor = pick;
       const isBlue = pick === "B";
-      const confidence = Math.min(94, Math.max(64, Math.round(Math.abs(scoreB - scoreR) + 67)));
-      const tieHint = tieGap >= 7 ? " • Cobrir Empate" : "";
+      const confidence = Math.min(96, Math.max(68, Math.round(Math.abs(scoreB - scoreR) + 70)));
+      const tieHint = tieGap >= 7 ? " • Cobrir Tie (8:1)" : "";
+      const cardNote = cardAnalysis.note ? ` • ${cardAnalysis.note}` : "";
       const lastColorLabel = last === "B" ? "AZUL" : "VERMELHO";
 
       return {
@@ -3337,16 +3809,17 @@
         targetText: isBlue ? "🔵 ENTRAR NO AZUL (PLAYER)" : "🔴 ENTRAR NO VERMELHO (BANKER)",
         targetClass: isBlue ? "blue" : "red",
         confidence: `${confidence}%`,
-        reason: `${patternName} (${items.length}/10)${tieHint}`,
+        reason: `${patternName} (${rounds.length}/10)${cardNote}${tieHint}`,
         patternShort: patternName,
         streakBadge: `${streak}x ${lastColorLabel}`,
-        motor: "MULTI-PADRÃO",
+        motor: "BACCARAT IA",
         stakeMode: bbConsecutiveReds >= 1 ? "g1" : "normal"
       };
     }
 
-    async function consultarBackendBacBo(items, fallbackSignal) {
-      if (!items || items.length === 0 || !fallbackSignal.pick) return fallbackSignal;
+    async function consultarBackendBacBo(rounds, fallbackSignal) {
+      if (!rounds || rounds.length === 0 || !fallbackSignal.pick) return fallbackSignal;
+      const items = rounds.map(r => r.side);
 
       try {
         const res = await fetch(`${BACKEND_URL}/analisar-bacbo`, {
@@ -3354,6 +3827,13 @@
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
             ultimas_10: items,
+            cartas_ultimas_10: rounds.map(r => ({
+              vencedor: r.side,
+              azul: r.pCards,
+              vermelho: r.bCards,
+              pontos_azul: r.pPts,
+              pontos_vermelho: r.bPts
+            })),
             greens: bbScore.greens,
             reds: bbScore.reds,
             cycle_offset: bbCycleOffset,
@@ -3368,8 +3848,8 @@
 
         const isBlue = data.pick === "B";
         const conf = Number.isFinite(Number(data.confidence))
-          ? Math.min(94, Math.max(64, Math.round(Number(data.confidence))))
-          : parseInt(fallbackSignal.confidence, 10) || 76;
+          ? Math.min(96, Math.max(68, Math.round(Number(data.confidence))))
+          : parseInt(fallbackSignal.confidence, 10) || 82;
 
         bbLastSuggestedColor = data.pick;
         return {
@@ -3380,7 +3860,7 @@
           reason: data.pattern || fallbackSignal.reason,
           patternShort: fallbackSignal.patternShort,
           streakBadge: fallbackSignal.streakBadge,
-          motor: "API PYTHON",
+          motor: "IA BACCARAT + API",
           stakeMode: fallbackSignal.stakeMode
         };
       } catch (_) {
@@ -3394,7 +3874,7 @@
       targetEl.className = "next-entry-target" + (signal.targetClass ? ` ${signal.targetClass}` : "");
 
       document.getElementById("bb-confidence-tag").textContent = signal.confidence;
-      document.getElementById("bb-motor-tag").textContent = signal.motor || "MOTOR PRONTO";
+      document.getElementById("bb-motor-tag").textContent = signal.motor || "BACCARAT IA";
       document.getElementById("bb-pattern-pill").textContent = `Leitura: ${signal.patternShort || "Ativa"}`;
       document.getElementById("bb-streak-badge").textContent = signal.streakBadge || "MESA ATIVA";
 
@@ -3425,6 +3905,7 @@
 
     async function renderizarBacBoPainel(lastOutcome = null) {
       const seq = ++bbRenderSeq;
+      bbHistory = normalizarHistoricoBaccarat(bbHistory);
       const snapshot = [...bbHistory];
       const strip = document.getElementById("bb-history-strip");
       strip.innerHTML = "";
@@ -3433,11 +3914,19 @@
 
       for (let i = 0; i < 10; i++) {
         const chip = document.createElement("div");
-        const val = snapshot[i];
-        if (val) {
+        const round = snapshot[i];
+        if (round) {
+          const val = round.side;
           const isLatest = i === snapshot.length - 1;
           chip.className = `bacbo-chip ${val}${isLatest ? " latest" : ""}`;
-          chip.textContent = val === "B" ? "AZU" : val === "R" ? "VER" : "EMP";
+          const sigla = val === "B" ? "AZU" : val === "R" ? "VER" : "EMP";
+          const ptsHtml = (round.pPts !== null && round.bPts !== null)
+            ? `<span class="chip-pts">${round.pPts}x${round.bPts}</span>`
+            : "";
+          chip.innerHTML = `<span>${sigla}</span>${ptsHtml}`;
+          if (round.allCards && round.allCards.length > 0) {
+            chip.title = `Azul: [${round.pCards.join(",")}] (${round.pPts}) | Vermelho: [${round.bCards.join(",")}] (${round.bPts})`;
+          }
         } else {
           chip.className = "bacbo-chip";
           chip.textContent = i + 1;
@@ -3458,6 +3947,7 @@
       }
     }
 
+    inicializarSeletoresCartasBaccarat();
     registrarVisitaSite();
     verificarSaudeBackend();
     gerarNovoSinal();
